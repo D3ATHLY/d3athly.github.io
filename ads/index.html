@@ -14,6 +14,9 @@
     s     geri sayim; 3..30, varsayilan 10
     lang  BlackBox'in o anki dili; yoksa tarayici dili
 
+  TEK EKRAN: sayfa 100vh'ye oturur, kaydirma yoktur (body overflow:hidden). Konsol tarayicisi 1536x864 gibi
+  bir alanda acar; iki 300x250 sponsor yuvasi ve destek serididir hepsi.
+
   Geri sayim bitince sayfa kendiliginden `to` adresine gider (location.replace) - tiklamak gerekmez.
   Reklam betikleri yuklenmezse sayac yine isler ve yonlendirme yine olur.
 
@@ -24,41 +27,52 @@
   * { box-sizing: border-box; }
   html, body { height: 100%; }
   body {
-    margin: 0; background: #0b0b0e; color: var(--ink);
-    font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    display: flex; flex-direction: column; min-height: 100%;
+    margin: 0; height: 100vh; overflow: hidden; background: #0b0b0e; color: var(--ink);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
   }
-  header { display: flex; align-items: center; gap: 14px; padding: 26px 40px 0; }
-  .mark { width: 42px; height: 42px; flex: none; }
-  .brand { font-size: 21px; font-weight: 700; }
-  .brand small { margin: 0 0 0 10px; font-size: 12px; font-weight: 500; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
-  main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 28px 40px 40px; }
-  h1 { margin: 0; font-size: clamp(25px, 3.6vw, 40px); font-weight: 700; text-align: center; }
-  .sub { margin: 0; max-width: 780px; text-align: center; color: var(--muted); font-size: clamp(14px, 1.5vw, 19px); }
-  .count { font-variant-numeric: tabular-nums; font-size: clamp(52px, 9vw, 112px); font-weight: 800; line-height: 1; color: var(--accent); }
-  .count.done { color: var(--ink); font-size: clamp(26px, 3.6vw, 42px); }
-  .bar { width: min(660px, 90vw); height: 7px; border-radius: 99px; background: #1c1c21; overflow: hidden; }
+  header { display: flex; align-items: center; gap: 12px; padding: 14px 34px 0; height: 62px; }
+  .mark { width: 34px; height: 34px; flex: none; }
+  .brand { font-size: 18px; font-weight: 700; }
+  .brand small { margin-left: 9px; font-size: 11px; font-weight: 500; color: var(--muted); letter-spacing: .05em; text-transform: uppercase; }
+
+  main { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 36px; padding: 8px 34px 12px; min-height: 0; }
+  .pitch { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-width: 0; }
+  h1 { margin: 0; font-size: clamp(24px, 3.1vw, 36px); font-weight: 700; text-align: center; }
+  .sub { margin: 0; max-width: 720px; text-align: center; color: var(--muted); font-size: clamp(13px, 1.25vw, 16px); }
+  .count { font-variant-numeric: tabular-nums; font-size: clamp(54px, 7.2vw, 92px); font-weight: 800; line-height: 1; color: var(--accent); }
+  .count.done { color: var(--ink); font-size: clamp(24px, 2.6vw, 34px); }
+  .bar { width: min(560px, 78%); height: 6px; border-radius: 99px; background: #1c1c21; overflow: hidden; }
   .bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s linear; }
-  .ads { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; width: min(960px, 94vw); }
-  .slot { min-height: 168px; border: 1px solid var(--line); border-radius: 14px; background: #111114; padding: 12px; overflow: hidden; }
-  .slot b { display: block; margin-bottom: 6px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #6a6a74; }
-  .go { display: inline-block; padding: 16px 42px; border: 0; border-radius: 13px; cursor: pointer; background: var(--accent); color: #08110c; font-size: 19px; font-weight: 800; text-decoration: none; }
+  .go { display: inline-block; padding: 11px 30px; border: 0; border-radius: 11px; background: var(--accent); color: #08110c; font-size: 16px; font-weight: 800; text-decoration: none; }
   .go[hidden] { display: none; }
-  .host { color: var(--muted); font-size: 13px; word-break: break-all; text-align: center; max-width: 700px; }
+  .host { color: var(--muted); font-size: 12px; word-break: break-all; text-align: center; max-width: 640px; }
   .bad { color: #ff9a9a; }
-  .support { width: min(960px, 94vw); display: grid; grid-template-columns: 200px 1fr; gap: 22px; align-items: center; border: 1px solid var(--line); border-radius: 16px; background: #111114; padding: 18px 20px; }
-  .support .qr { width: 168px; height: 168px; border-radius: 12px; background: #fff; padding: 8px; }
+
+  .slots { display: grid; grid-template-columns: 300px 300px; gap: 14px; }
+  .slot { position: relative; width: 300px; height: 250px; border: 1px solid var(--line); border-radius: 12px; background: #111114; overflow: hidden; }
+  .slot b { position: absolute; top: 7px; left: 9px; z-index: 2; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #6a6a74; pointer-events: none; }
+  .ad { width: 300px; height: 250px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+
+  footer { display: flex; align-items: center; gap: 18px; padding: 10px 34px 14px; min-height: 0; }
+  .support { display: flex; align-items: center; gap: 14px; border: 1px solid var(--line); border-radius: 14px; background: #111114; padding: 8px 16px 8px 8px; }
+  .support .qr { width: 62px; height: 62px; border-radius: 9px; background: #fff; padding: 4px; flex: none; }
   .support .qr svg { display: block; width: 100%; height: 100%; }
-  .support h2 { margin: 0 0 4px; font-size: 20px; font-weight: 700; }
-  .support p { margin: 0; color: var(--muted); font-size: 14px; }
-  .support .addr { margin-top: 4px; color: var(--accent); font-size: 14px; word-break: break-all; }
-  .social { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-  .social figure { margin: 0; display: flex; align-items: center; gap: 9px; border: 1px solid var(--line); border-radius: 12px; padding: 7px 11px 7px 7px; background: #0e0e11; }
-  .social .qr { width: 56px; height: 56px; border-radius: 8px; background: #fff; padding: 3px; }
+  .support b { display: block; font-size: 15px; font-weight: 700; }
+  .support span { display: block; color: var(--muted); font-size: 12px; }
+  .social { display: flex; gap: 8px; }
+  .social figure { margin: 0; display: flex; align-items: center; gap: 7px; border: 1px solid var(--line); border-radius: 11px; padding: 5px 9px 5px 5px; background: #0e0e11; }
+  .social .qr { width: 38px; height: 38px; border-radius: 7px; background: #fff; padding: 2px; flex: none; }
   .social .qr svg { display: block; width: 100%; height: 100%; }
-  .social figcaption { font-size: 12px; font-weight: 600; color: var(--ink); }
-  .social small { display: block; color: var(--muted); font-size: 10px; font-weight: 400; }
-  @media (max-width: 720px) { .support { grid-template-columns: 1fr; justify-items: center; text-align: center; } .social { justify-content: center; } }
+  .social figcaption { font-size: 11px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+
+  /* Dar ekran: tek ekran kuralı ancak burada esner, yoksa icerik kirpilirdi. */
+  @media (max-width: 1180px) {
+    body { height: auto; overflow: auto; }
+    main { grid-template-columns: minmax(0, 1fr); }
+    .slots { grid-template-columns: 300px 300px; justify-content: center; }
+    footer { flex-wrap: wrap; }
+  }
 </style>
 </head>
 <body>
@@ -71,59 +85,53 @@
 </header>
 
 <main>
-  <h1 id="title">Preparing your link</h1>
-  <p class="sub" id="sub"></p>
-  <div class="count" id="count">10</div>
-  <div class="bar"><i id="fill"></i></div>
+  <section class="pitch">
+    <h1 id="title">Preparing your link</h1>
+    <p class="sub" id="sub"></p>
+    <div class="count" id="count">10</div>
+    <div class="bar"><i id="fill"></i></div>
+    <div class="host" id="host"></div>
+    <a class="go" id="go" href="#" hidden>Continue</a>
+  </section>
 
-  <div class="ads">
-    <div class="slot"><b>Sponsor</b>
-      <script>
-      (function(jkqd){
-      var d = document,
-          s = d.createElement('script'),
-          l = d.currentScript || d.scripts[d.scripts.length - 1];
-      s.settings = jkqd || {};
-      s.src = "\/\/quarrelsomebitter.com\/b.XzVHs\/d\/GolC0_YpWfcE\/neFmy9RuYZXUUlRkrPtTRcp2uMJzkQU4xNEDOEEtKNUzoYDz\/N\/DMgh0LNYQx";
-      s.async = true;
-      s.referrerPolicy = 'no-referrer-when-downgrade';
-      l.parentNode.insertBefore(s, l);
-      })({})
-      </script>
-    </div>
-    <div class="slot"><b>Sponsor</b>
-      <script>
-      (function(jkqd){
-      var d = document,
-          s = d.createElement('script'),
-          l = d.currentScript || d.scripts[d.scripts.length - 1];
-      s.settings = jkqd || {};
-      s.src = "\/\/surefootedpause.com\/cAD\/9.6Zbk2-5\/ltSlWmQH9DNGzVYjwgNLzBMpzWM\/ya0\/3bNdjDAu3AMIzAM\/3w";
-      s.async = true;
-      s.referrerPolicy = 'no-referrer-when-downgrade';
-      l.parentNode.insertBefore(s, l);
-      })({})
-      </script>
-    </div>
-  </div>
+  <section class="slots">
+    <div class="slot"><b>Sponsor</b><div class="ad"><script>(function(edvp){
+var d = document,
+    s = d.createElement('script'),
+    l = d.currentScript || d.scripts[d.scripts.length - 1];
+s.settings = edvp || {};
+s.src = "//quarrelsomebitter.com/bpXlV.szdVG/l/0-YjWzct/heJmq9xuAZUUllPkOPKTXc/2dMtz/QH4/N/DHEFtoNezKYAzcN/DegG0eNhQv";
+s.async = true;
+s.referrerPolicy = 'no-referrer-when-downgrade';
+l.parentNode.insertBefore(s, l);
+})({})</script></div></div>
+    <div class="slot"><b>Sponsor</b><div class="ad"><script>(function(edvp){
+var d = document,
+    s = d.createElement('script'),
+    l = d.currentScript || d.scripts[d.scripts.length - 1];
+s.settings = edvp || {};
+s.src = "//quarrelsomebitter.com/bpXlV.szdVG/l/0-YjWzct/heJmq9xuAZUUllPkOPKTXc/2dMtz/QH4/N/DHEFtoNezKYAzcN/DegG0eNhQv";
+s.async = true;
+s.referrerPolicy = 'no-referrer-when-downgrade';
+l.parentNode.insertBefore(s, l);
+})({})</script></div></div>
+  </section>
+</main>
 
-  <a class="go" id="go" href="#" hidden>Continue</a>
-  <div class="host" id="host"></div>
-
+<footer>
   <div class="support">
     <div class="qr"><svg viewBox="0 0 33 33" shape-rendering="crispEdges" aria-hidden="true"><rect width="33" height="33" fill="#ffffff"/><path d="M2 2h7v1h-7zM12 2h2v1h-2zM16 2h1v1h-1zM19 2h3v1h-3zM24 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h3v1h-3zM15 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM11 4h2v1h-2zM14 4h1v1h-1zM17 4h1v1h-1zM21 4h2v1h-2zM24 4h1v1h-1zM26 4h3v1h-3zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM11 5h5v1h-5zM20 5h2v1h-2zM24 5h1v1h-1zM26 5h3v1h-3zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h1v1h-1zM14 6h2v1h-2zM18 6h4v1h-4zM24 6h1v1h-1zM26 6h3v1h-3zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM16 7h6v1h-6zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h7v1h-7zM13 9h2v1h-2zM19 9h2v1h-2zM22 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM13 10h1v1h-1zM19 10h4v1h-4zM26 10h1v1h-1zM29 10h1v1h-1zM6 11h2v1h-2zM9 11h2v1h-2zM12 11h1v1h-1zM14 11h2v1h-2zM17 11h2v1h-2zM23 11h2v1h-2zM27 11h1v1h-1zM30 11h1v1h-1zM5 12h2v1h-2zM8 12h2v1h-2zM11 12h2v1h-2zM16 12h1v1h-1zM18 12h2v1h-2zM23 12h4v1h-4zM28 12h3v1h-3zM3 13h1v1h-1zM6 13h1v1h-1zM10 13h1v1h-1zM13 13h5v1h-5zM19 13h4v1h-4zM26 13h1v1h-1zM29 13h1v1h-1zM3 14h1v1h-1zM8 14h2v1h-2zM11 14h1v1h-1zM13 14h2v1h-2zM16 14h1v1h-1zM22 14h3v1h-3zM27 14h1v1h-1zM29 14h2v1h-2zM2 15h1v1h-1zM4 15h1v1h-1zM6 15h1v1h-1zM11 15h3v1h-3zM16 15h4v1h-4zM22 15h3v1h-3zM27 15h1v1h-1zM30 15h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM8 16h3v1h-3zM15 16h1v1h-1zM18 16h3v1h-3zM24 16h4v1h-4zM29 16h2v1h-2zM2 17h1v1h-1zM5 17h2v1h-2zM9 17h1v1h-1zM11 17h2v1h-2zM17 17h1v1h-1zM19 17h1v1h-1zM21 17h2v1h-2zM25 17h3v1h-3zM29 17h1v1h-1zM3 18h1v1h-1zM8 18h3v1h-3zM12 18h3v1h-3zM17 18h1v1h-1zM19 18h1v1h-1zM22 18h4v1h-4zM27 18h1v1h-1zM29 18h2v1h-2zM3 19h1v1h-1zM9 19h2v1h-2zM12 19h2v1h-2zM15 19h1v1h-1zM18 19h1v1h-1zM22 19h3v1h-3zM27 19h2v1h-2zM30 19h1v1h-1zM2 20h1v1h-1zM5 20h1v1h-1zM7 20h2v1h-2zM14 20h1v1h-1zM16 20h1v1h-1zM22 20h1v1h-1zM24 20h3v1h-3zM29 20h2v1h-2zM3 21h1v1h-1zM9 21h1v1h-1zM12 21h2v1h-2zM15 21h2v1h-2zM18 21h2v1h-2zM22 21h1v1h-1zM24 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM2 22h1v1h-1zM4 22h3v1h-3zM8 22h6v1h-6zM16 22h4v1h-4zM22 22h5v1h-5zM10 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM18 23h2v1h-2zM21 23h2v1h-2zM26 23h1v1h-1zM28 23h3v1h-3zM2 24h7v1h-7zM14 24h2v1h-2zM18 24h1v1h-1zM20 24h3v1h-3zM24 24h1v1h-1zM26 24h2v1h-2zM29 24h2v1h-2zM2 25h1v1h-1zM8 25h1v1h-1zM13 25h1v1h-1zM19 25h2v1h-2zM22 25h1v1h-1zM26 25h2v1h-2zM30 25h1v1h-1zM2 26h1v1h-1zM4 26h3v1h-3zM8 26h1v1h-1zM10 26h1v1h-1zM12 26h2v1h-2zM18 26h2v1h-2zM22 26h5v1h-5zM30 26h1v1h-1zM2 27h1v1h-1zM4 27h3v1h-3zM8 27h1v1h-1zM11 27h3v1h-3zM15 27h1v1h-1zM17 27h3v1h-3zM21 27h2v1h-2zM26 27h1v1h-1zM28 27h3v1h-3zM2 28h1v1h-1zM4 28h3v1h-3zM8 28h1v1h-1zM10 28h7v1h-7zM19 28h4v1h-4zM25 28h3v1h-3zM30 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM15 29h1v1h-1zM19 29h4v1h-4zM24 29h3v1h-3zM29 29h1v1h-1zM2 30h7v1h-7zM10 30h1v1h-1zM12 30h2v1h-2zM15 30h1v1h-1zM17 30h3v1h-3zM21 30h3v1h-3zM26 30h1v1h-1zM29 30h2v1h-2z" fill="#0b0b0e"/></svg></div>
     <div>
-      <h2 id="supportTitle">Support BlackBox</h2>
-      <p>buymeacoffee.com/BlackBoxPS</p>
-      <div class="addr">t.me/BlackBoxPS5 · discord.gg/uyNHptZUsc</div>
-      <div class="social" id="social"></div>
+      <b id="supportTitle">Support BlackBox</b>
+      <span>buymeacoffee.com/BlackBoxPS</span>
     </div>
   </div>
-</main>
+  <div class="social" id="social"></div>
+</footer>
 
 <script>
 var LOCALES = {"en":["Preparing your link","The download page opens in a few seconds. This page is a BlackBox ad; the file and the source page stay exactly the same.","Ready","Continue","No link","This page was opened without a download address. Go back to BlackBox and try again.","Support BlackBox","Follow"],"tr":["Bağlantı hazırlanıyor","İndirme sayfası birkaç saniye içinde açılacak. Bu sayfa BlackBox'ın reklam gösterimidir; indirilen dosyada ya da kaynak sitede hiçbir değişiklik olmaz.","Hazır","Devam et","Bağlantı yok","Bu sayfa bir indirme adresi olmadan açıldı. BlackBox'a dönüp tekrar deneyin.","BlackBox'a destek ol","Takip et"],"de":["Link wird vorbereitet","Die Download-Seite öffnet in wenigen Sekunden. Diese Seite ist eine BlackBox-Werbung; Datei und Quelle bleiben unverändert.","Bereit","Weiter","Kein Link","Diese Seite wurde ohne Download-Adresse geöffnet. Zurück zu BlackBox und erneut versuchen.","BlackBox unterstützen","Folgen"],"fr":["Préparation du lien","La page de téléchargement s'ouvre dans quelques secondes. Cette page est une publicité BlackBox ; le fichier et la source restent identiques.","Prêt","Continuer","Aucun lien","Cette page a été ouverte sans adresse de téléchargement. Revenez à BlackBox et réessayez.","Soutenir BlackBox","Suivre"],"es":["Preparando tu enlace","La página de descarga se abre en unos segundos. Esta página es un anuncio de BlackBox; el archivo y la fuente no cambian.","Listo","Continuar","Sin enlace","Esta página se abrió sin una dirección de descarga. Vuelve a BlackBox e inténtalo de nuevo.","Apoya a BlackBox","Seguir"],"it":["Preparazione del link","La pagina di download si apre tra pochi secondi. Questa pagina è una pubblicità di BlackBox; file e sorgente restano identici.","Pronto","Continua","Nessun link","Questa pagina è stata aperta senza un indirizzo di download. Torna a BlackBox e riprova.","Sostieni BlackBox","Segui"],"pt-BR":["Preparando seu link","A página de download abre em alguns segundos. Esta página é um anúncio do BlackBox; o arquivo e a fonte não mudam.","Pronto","Continuar","Sem link","Esta página foi aberta sem um endereço de download. Volte ao BlackBox e tente de novo.","Apoie o BlackBox","Seguir"],"pt-PT":["A preparar a ligação","A página de download abre dentro de segundos. Esta página é um anúncio do BlackBox; o ficheiro e a fonte mantêm-se iguais.","Pronto","Continuar","Sem ligação","Esta página foi aberta sem um endereço de download. Volte ao BlackBox e tente novamente.","Apoiar o BlackBox","Seguir"],"nl":["Link wordt voorbereid","De downloadpagina opent over enkele seconden. Deze pagina is een advertentie van BlackBox; het bestand en de bron blijven gelijk.","Klaar","Doorgaan","Geen link","Deze pagina is geopend zonder downloadadres. Ga terug naar BlackBox en probeer opnieuw.","Steun BlackBox","Volgen"],"pl":["Przygotowywanie linku","Strona pobierania otworzy się za kilka sekund. Ta strona to reklama BlackBox; plik i źródło pozostają bez zmian.","Gotowe","Kontynuuj","Brak linku","Ta strona została otwarta bez adresu pobierania. Wróć do BlackBox i spróbuj ponownie.","Wesprzyj BlackBox","Obserwuj"],"ru":["Подготовка ссылки","Страница загрузки откроется через несколько секунд. Это реклама BlackBox; файл и источник не меняются.","Готово","Продолжить","Нет ссылки","Страница открыта без адреса загрузки. Вернитесь в BlackBox и попробуйте снова.","Поддержать BlackBox","Подписаться"],"ar":["جارٍ تجهيز الرابط","ستُفتح صفحة التنزيل بعد ثوانٍ. هذه الصفحة إعلان من BlackBox؛ الملف والمصدر لا يتغيران.","جاهز","متابعة","لا يوجد رابط","فُتحت هذه الصفحة بدون عنوان تنزيل. عد إلى BlackBox وحاول مرة أخرى.","ادعم BlackBox","تابع"],"fa":["در حال آماده‌سازی لینک","صفحه دانلود چند ثانیه دیگر باز می‌شود. این صفحه تبلیغ BlackBox است؛ فایل و منبع تغییری نمی‌کنند.","آماده","ادامه","لینکی نیست","این صفحه بدون نشانی دانلود باز شده است. به BlackBox برگردید و دوباره تلاش کنید.","حمایت از BlackBox","دنبال کنید"],"ur":["لنک تیار ہو رہا ہے","ڈاؤن لوڈ صفحہ چند سیکنڈ میں کھل جائے گا۔ یہ صفحہ BlackBox کا اشتہار ہے؛ فائل اور ذریعہ ویسے ہی رہتے ہیں۔","تیار","جاری رکھیں","کوئی لنک نہیں","یہ صفحہ ڈاؤن لوڈ پتے کے بغیر کھلا ہے۔ BlackBox پر واپس جا کر دوبارہ کوشش کریں۔","BlackBox کی حمایت کریں","فالو کریں"],"hi":["लिंक तैयार हो रहा है","डाउनलोड पेज कुछ सेकंड में खुलेगा। यह पेज BlackBox का विज्ञापन है; फ़ाइल और स्रोत वैसे ही रहते हैं।","तैयार","जारी रखें","कोई लिंक नहीं","यह पेज बिना डाउनलोड पते के खुला है। BlackBox पर वापस जाकर फिर कोशिश करें।","BlackBox का समर्थन करें","फ़ॉलो करें"],"bn":["লিঙ্ক প্রস্তুত হচ্ছে","ডাউনলোড পেজটি কয়েক সেকেন্ডে খুলবে। এই পেজটি BlackBox-এর বিজ্ঞাপন; ফাইল ও উৎস অপরিবর্তিত থাকে।","প্রস্তুত","চালিয়ে যান","কোনো লিঙ্ক নেই","এই পেজটি ডাউনলোড ঠিকানা ছাড়াই খোলা হয়েছে। BlackBox-এ ফিরে আবার চেষ্টা করুন।","BlackBox-কে সমর্থন করুন","অনুসরণ করুন"],"id":["Menyiapkan tautan","Halaman unduhan terbuka dalam beberapa detik. Halaman ini adalah iklan BlackBox; berkas dan sumbernya tidak berubah.","Siap","Lanjutkan","Tidak ada tautan","Halaman ini dibuka tanpa alamat unduhan. Kembali ke BlackBox dan coba lagi.","Dukung BlackBox","Ikuti"],"ja":["リンクを準備しています","ダウンロードページは数秒後に開きます。このページは BlackBox の広告です。ファイルと配布元は変わりません。","準備完了","続ける","リンクがありません","ダウンロード先のない状態で開かれました。BlackBox に戻ってやり直してください。","BlackBox を応援","フォロー"],"zh-Hans":["正在准备链接","下载页面将在几秒后打开。本页是 BlackBox 的广告，文件与来源不会有任何变化。","就绪","继续","没有链接","此页面在没有下载地址的情况下被打开。请返回 BlackBox 重试。","支持 BlackBox","关注"],"zh-Hant":["正在準備連結","下載頁面將在幾秒後開啟。本頁是 BlackBox 的廣告，檔案與來源不會有任何變化。","就緒","繼續","沒有連結","此頁面在沒有下載位址的情況下被開啟。請返回 BlackBox 重試。","支持 BlackBox","追蹤"]};
-var SOCIAL = [["telegram","Telegram","https://t.me/BlackBoxPS5"],["youtube","YouTube","https://youtube.com/@BlackBoxPS"],["discord","Discord","https://discord.gg/uyNHptZUsc"],["bbx","BBX Coin","https://pump.fun/coin/38EDtQs36gXcjnjcdnLbuF1b7PVp4i5sbgF4muJ4pump"]];
+var SOCIAL = [["telegram","Telegram","https://t.me/BlackBoxPS5"],["youtube","YouTube","https://youtube.com/@BlackBoxPS"],["discord","Discord","https://discord.gg/uyNHptZUsc"],["bbx","BBX","https://pump.fun/coin/38EDtQs36gXcjnjcdnLbuF1b7PVp4i5sbgF4muJ4pump"]];
 var QRS = {"coffee":"<svg viewBox=\"0 0 33 33\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><rect width=\"33\" height=\"33\" fill=\"#ffffff\"/><path d=\"M2 2h7v1h-7zM12 2h2v1h-2zM16 2h1v1h-1zM19 2h3v1h-3zM24 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h3v1h-3zM15 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM11 4h2v1h-2zM14 4h1v1h-1zM17 4h1v1h-1zM21 4h2v1h-2zM24 4h1v1h-1zM26 4h3v1h-3zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM11 5h5v1h-5zM20 5h2v1h-2zM24 5h1v1h-1zM26 5h3v1h-3zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h1v1h-1zM14 6h2v1h-2zM18 6h4v1h-4zM24 6h1v1h-1zM26 6h3v1h-3zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM16 7h6v1h-6zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h7v1h-7zM13 9h2v1h-2zM19 9h2v1h-2zM22 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM13 10h1v1h-1zM19 10h4v1h-4zM26 10h1v1h-1zM29 10h1v1h-1zM6 11h2v1h-2zM9 11h2v1h-2zM12 11h1v1h-1zM14 11h2v1h-2zM17 11h2v1h-2zM23 11h2v1h-2zM27 11h1v1h-1zM30 11h1v1h-1zM5 12h2v1h-2zM8 12h2v1h-2zM11 12h2v1h-2zM16 12h1v1h-1zM18 12h2v1h-2zM23 12h4v1h-4zM28 12h3v1h-3zM3 13h1v1h-1zM6 13h1v1h-1zM10 13h1v1h-1zM13 13h5v1h-5zM19 13h4v1h-4zM26 13h1v1h-1zM29 13h1v1h-1zM3 14h1v1h-1zM8 14h2v1h-2zM11 14h1v1h-1zM13 14h2v1h-2zM16 14h1v1h-1zM22 14h3v1h-3zM27 14h1v1h-1zM29 14h2v1h-2zM2 15h1v1h-1zM4 15h1v1h-1zM6 15h1v1h-1zM11 15h3v1h-3zM16 15h4v1h-4zM22 15h3v1h-3zM27 15h1v1h-1zM30 15h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM8 16h3v1h-3zM15 16h1v1h-1zM18 16h3v1h-3zM24 16h4v1h-4zM29 16h2v1h-2zM2 17h1v1h-1zM5 17h2v1h-2zM9 17h1v1h-1zM11 17h2v1h-2zM17 17h1v1h-1zM19 17h1v1h-1zM21 17h2v1h-2zM25 17h3v1h-3zM29 17h1v1h-1zM3 18h1v1h-1zM8 18h3v1h-3zM12 18h3v1h-3zM17 18h1v1h-1zM19 18h1v1h-1zM22 18h4v1h-4zM27 18h1v1h-1zM29 18h2v1h-2zM3 19h1v1h-1zM9 19h2v1h-2zM12 19h2v1h-2zM15 19h1v1h-1zM18 19h1v1h-1zM22 19h3v1h-3zM27 19h2v1h-2zM30 19h1v1h-1zM2 20h1v1h-1zM5 20h1v1h-1zM7 20h2v1h-2zM14 20h1v1h-1zM16 20h1v1h-1zM22 20h1v1h-1zM24 20h3v1h-3zM29 20h2v1h-2zM3 21h1v1h-1zM9 21h1v1h-1zM12 21h2v1h-2zM15 21h2v1h-2zM18 21h2v1h-2zM22 21h1v1h-1zM24 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM2 22h1v1h-1zM4 22h3v1h-3zM8 22h6v1h-6zM16 22h4v1h-4zM22 22h5v1h-5zM10 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM18 23h2v1h-2zM21 23h2v1h-2zM26 23h1v1h-1zM28 23h3v1h-3zM2 24h7v1h-7zM14 24h2v1h-2zM18 24h1v1h-1zM20 24h3v1h-3zM24 24h1v1h-1zM26 24h2v1h-2zM29 24h2v1h-2zM2 25h1v1h-1zM8 25h1v1h-1zM13 25h1v1h-1zM19 25h2v1h-2zM22 25h1v1h-1zM26 25h2v1h-2zM30 25h1v1h-1zM2 26h1v1h-1zM4 26h3v1h-3zM8 26h1v1h-1zM10 26h1v1h-1zM12 26h2v1h-2zM18 26h2v1h-2zM22 26h5v1h-5zM30 26h1v1h-1zM2 27h1v1h-1zM4 27h3v1h-3zM8 27h1v1h-1zM11 27h3v1h-3zM15 27h1v1h-1zM17 27h3v1h-3zM21 27h2v1h-2zM26 27h1v1h-1zM28 27h3v1h-3zM2 28h1v1h-1zM4 28h3v1h-3zM8 28h1v1h-1zM10 28h7v1h-7zM19 28h4v1h-4zM25 28h3v1h-3zM30 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM15 29h1v1h-1zM19 29h4v1h-4zM24 29h3v1h-3zM29 29h1v1h-1zM2 30h7v1h-7zM10 30h1v1h-1zM12 30h2v1h-2zM15 30h1v1h-1zM17 30h3v1h-3zM21 30h3v1h-3zM26 30h1v1h-1zM29 30h2v1h-2z\" fill=\"#0b0b0e\"/></svg>","telegram":"<svg viewBox=\"0 0 29 29\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><rect width=\"29\" height=\"29\" fill=\"#ffffff\"/><path d=\"M2 2h7v1h-7zM11 2h5v1h-5zM18 2h1v1h-1zM20 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM12 3h2v1h-2zM15 3h1v1h-1zM17 3h2v1h-2zM20 3h1v1h-1zM26 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM20 4h1v1h-1zM22 4h3v1h-3zM26 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h1v1h-1zM12 5h3v1h-3zM16 5h2v1h-2zM20 5h1v1h-1zM22 5h3v1h-3zM26 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h2v1h-2zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h3v1h-3zM26 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h2v1h-2zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h2v1h-2zM20 7h1v1h-1zM26 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h7v1h-7zM10 9h3v1h-3zM17 9h1v1h-1zM2 10h1v1h-1zM4 10h5v1h-5zM11 10h1v1h-1zM13 10h1v1h-1zM15 10h3v1h-3zM20 10h5v1h-5zM3 11h5v1h-5zM9 11h1v1h-1zM11 11h2v1h-2zM14 11h2v1h-2zM18 11h1v1h-1zM25 11h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM7 12h5v1h-5zM13 12h5v1h-5zM19 12h1v1h-1zM23 12h1v1h-1zM25 12h2v1h-2zM3 13h1v1h-1zM5 13h3v1h-3zM10 13h3v1h-3zM16 13h3v1h-3zM21 13h1v1h-1zM26 13h1v1h-1zM2 14h2v1h-2zM6 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM15 14h2v1h-2zM19 14h4v1h-4zM24 14h3v1h-3zM2 15h3v1h-3zM6 15h1v1h-1zM9 15h1v1h-1zM11 15h2v1h-2zM14 15h3v1h-3zM18 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM25 15h1v1h-1zM2 16h1v1h-1zM6 16h5v1h-5zM17 16h1v1h-1zM19 16h1v1h-1zM21 16h3v1h-3zM25 16h2v1h-2zM2 17h1v1h-1zM4 17h1v1h-1zM6 17h2v1h-2zM10 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM19 17h4v1h-4zM26 17h1v1h-1zM2 18h1v1h-1zM6 18h1v1h-1zM8 18h3v1h-3zM14 18h1v1h-1zM16 18h7v1h-7zM24 18h1v1h-1zM10 19h3v1h-3zM16 19h3v1h-3zM22 19h2v1h-2zM2 20h7v1h-7zM11 20h1v1h-1zM13 20h2v1h-2zM17 20h2v1h-2zM20 20h1v1h-1zM22 20h1v1h-1zM24 20h3v1h-3zM2 21h1v1h-1zM8 21h1v1h-1zM10 21h4v1h-4zM18 21h1v1h-1zM22 21h2v1h-2zM26 21h1v1h-1zM2 22h1v1h-1zM4 22h3v1h-3zM8 22h1v1h-1zM10 22h1v1h-1zM12 22h3v1h-3zM16 22h7v1h-7zM24 22h1v1h-1zM2 23h1v1h-1zM4 23h3v1h-3zM8 23h1v1h-1zM10 23h2v1h-2zM14 23h1v1h-1zM16 23h1v1h-1zM18 23h3v1h-3zM22 23h5v1h-5zM2 24h1v1h-1zM4 24h3v1h-3zM8 24h1v1h-1zM10 24h1v1h-1zM15 24h1v1h-1zM18 24h1v1h-1zM23 24h2v1h-2zM26 24h1v1h-1zM2 25h1v1h-1zM8 25h1v1h-1zM11 25h2v1h-2zM16 25h8v1h-8zM26 25h1v1h-1zM2 26h7v1h-7zM10 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM19 26h8v1h-8z\" fill=\"#0b0b0e\"/></svg>","youtube":"<svg viewBox=\"0 0 33 33\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><rect width=\"33\" height=\"33\" fill=\"#ffffff\"/><path d=\"M2 2h7v1h-7zM10 2h1v1h-1zM12 2h1v1h-1zM15 2h1v1h-1zM17 2h1v1h-1zM20 2h3v1h-3zM24 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM13 3h1v1h-1zM15 3h2v1h-2zM18 3h1v1h-1zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM14 4h1v1h-1zM17 4h1v1h-1zM21 4h1v1h-1zM24 4h1v1h-1zM26 4h3v1h-3zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM11 5h1v1h-1zM13 5h3v1h-3zM17 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h3v1h-3zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h3v1h-3zM14 6h4v1h-4zM19 6h1v1h-1zM21 6h2v1h-2zM24 6h1v1h-1zM26 6h3v1h-3zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h2v1h-2zM17 7h1v1h-1zM19 7h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h7v1h-7zM11 9h2v1h-2zM14 9h2v1h-2zM21 9h2v1h-2zM3 10h7v1h-7zM11 10h1v1h-1zM13 10h1v1h-1zM16 10h1v1h-1zM19 10h1v1h-1zM21 10h1v1h-1zM25 10h2v1h-2zM30 10h1v1h-1zM2 11h2v1h-2zM5 11h3v1h-3zM9 11h2v1h-2zM12 11h3v1h-3zM18 11h1v1h-1zM22 11h7v1h-7zM30 11h1v1h-1zM2 12h3v1h-3zM8 12h1v1h-1zM11 12h1v1h-1zM16 12h1v1h-1zM22 12h3v1h-3zM27 12h2v1h-2zM3 13h1v1h-1zM5 13h1v1h-1zM9 13h2v1h-2zM12 13h1v1h-1zM14 13h1v1h-1zM16 13h1v1h-1zM20 13h2v1h-2zM23 13h2v1h-2zM26 13h2v1h-2zM29 13h1v1h-1zM2 14h1v1h-1zM6 14h1v1h-1zM8 14h3v1h-3zM12 14h3v1h-3zM17 14h3v1h-3zM21 14h1v1h-1zM23 14h1v1h-1zM25 14h1v1h-1zM28 14h3v1h-3zM3 15h3v1h-3zM7 15h1v1h-1zM9 15h2v1h-2zM12 15h1v1h-1zM14 15h4v1h-4zM19 15h1v1h-1zM21 15h4v1h-4zM26 15h2v1h-2zM29 15h2v1h-2zM2 16h2v1h-2zM6 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM24 16h2v1h-2zM2 17h1v1h-1zM10 17h1v1h-1zM15 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM26 17h2v1h-2zM30 17h1v1h-1zM2 18h1v1h-1zM4 18h2v1h-2zM8 18h2v1h-2zM12 18h1v1h-1zM15 18h2v1h-2zM21 18h1v1h-1zM26 18h4v1h-4zM2 19h2v1h-2zM5 19h1v1h-1zM7 19h1v1h-1zM10 19h1v1h-1zM14 19h5v1h-5zM21 19h10v1h-10zM2 20h1v1h-1zM4 20h3v1h-3zM8 20h2v1h-2zM12 20h2v1h-2zM16 20h1v1h-1zM22 20h1v1h-1zM24 20h1v1h-1zM26 20h2v1h-2zM2 21h1v1h-1zM7 21h1v1h-1zM9 21h4v1h-4zM14 21h2v1h-2zM18 21h1v1h-1zM21 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM30 21h1v1h-1zM2 22h1v1h-1zM4 22h2v1h-2zM7 22h2v1h-2zM12 22h3v1h-3zM19 22h1v1h-1zM22 22h5v1h-5zM28 22h1v1h-1zM30 22h1v1h-1zM10 23h1v1h-1zM12 23h3v1h-3zM20 23h3v1h-3zM26 23h2v1h-2zM29 23h2v1h-2zM2 24h7v1h-7zM10 24h1v1h-1zM14 24h2v1h-2zM17 24h2v1h-2zM20 24h3v1h-3zM24 24h1v1h-1zM26 24h1v1h-1zM2 25h1v1h-1zM8 25h1v1h-1zM10 25h4v1h-4zM17 25h2v1h-2zM20 25h3v1h-3zM26 25h2v1h-2zM29 25h2v1h-2zM2 26h1v1h-1zM4 26h3v1h-3zM8 26h1v1h-1zM10 26h1v1h-1zM13 26h5v1h-5zM22 26h7v1h-7zM30 26h1v1h-1zM2 27h1v1h-1zM4 27h3v1h-3zM8 27h1v1h-1zM10 27h1v1h-1zM12 27h2v1h-2zM16 27h2v1h-2zM21 27h3v1h-3zM25 27h1v1h-1zM27 27h2v1h-2zM2 28h1v1h-1zM4 28h3v1h-3zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h4v1h-4zM17 28h13v1h-13zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h2v1h-2zM15 29h1v1h-1zM20 29h1v1h-1zM22 29h2v1h-2zM26 29h2v1h-2zM29 29h1v1h-1zM2 30h7v1h-7zM13 30h2v1h-2zM17 30h1v1h-1zM19 30h1v1h-1zM21 30h1v1h-1zM26 30h1v1h-1z\" fill=\"#0b0b0e\"/></svg>","discord":"<svg viewBox=\"0 0 33 33\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><rect width=\"33\" height=\"33\" fill=\"#ffffff\"/><path d=\"M2 2h7v1h-7zM12 2h6v1h-6zM21 2h2v1h-2zM24 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM13 3h3v1h-3zM18 3h1v1h-1zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h2v1h-2zM20 4h3v1h-3zM24 4h1v1h-1zM26 4h3v1h-3zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM12 5h1v1h-1zM14 5h2v1h-2zM19 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h3v1h-3zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM11 6h2v1h-2zM14 6h1v1h-1zM16 6h1v1h-1zM19 6h1v1h-1zM21 6h1v1h-1zM24 6h1v1h-1zM26 6h3v1h-3zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM12 7h2v1h-2zM16 7h1v1h-1zM18 7h2v1h-2zM21 7h2v1h-2zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h7v1h-7zM12 9h4v1h-4zM17 9h4v1h-4zM22 9h1v1h-1zM3 10h3v1h-3zM7 10h2v1h-2zM12 10h2v1h-2zM15 10h1v1h-1zM18 10h3v1h-3zM22 10h1v1h-1zM28 10h2v1h-2zM3 11h2v1h-2zM7 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM14 11h2v1h-2zM17 11h1v1h-1zM20 11h1v1h-1zM22 11h2v1h-2zM25 11h3v1h-3zM30 11h1v1h-1zM2 12h1v1h-1zM5 12h1v1h-1zM7 12h2v1h-2zM11 12h1v1h-1zM13 12h2v1h-2zM22 12h1v1h-1zM24 12h4v1h-4zM29 12h1v1h-1zM2 13h2v1h-2zM5 13h3v1h-3zM9 13h1v1h-1zM11 13h1v1h-1zM13 13h2v1h-2zM16 13h1v1h-1zM20 13h1v1h-1zM25 13h3v1h-3zM30 13h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM7 14h2v1h-2zM11 14h1v1h-1zM16 14h2v1h-2zM19 14h1v1h-1zM21 14h1v1h-1zM23 14h1v1h-1zM25 14h1v1h-1zM28 14h3v1h-3zM2 15h4v1h-4zM7 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM14 15h6v1h-6zM21 15h1v1h-1zM24 15h2v1h-2zM27 15h2v1h-2zM30 15h1v1h-1zM2 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM10 16h3v1h-3zM14 16h3v1h-3zM18 16h2v1h-2zM21 16h1v1h-1zM25 16h3v1h-3zM29 16h2v1h-2zM3 17h1v1h-1zM6 17h1v1h-1zM10 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM22 17h2v1h-2zM26 17h2v1h-2zM30 17h1v1h-1zM2 18h3v1h-3zM6 18h1v1h-1zM8 18h8v1h-8zM19 18h1v1h-1zM23 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM3 19h1v1h-1zM9 19h1v1h-1zM12 19h2v1h-2zM19 19h1v1h-1zM21 19h3v1h-3zM25 19h1v1h-1zM28 19h1v1h-1zM2 20h1v1h-1zM6 20h3v1h-3zM14 20h1v1h-1zM16 20h1v1h-1zM19 20h1v1h-1zM24 20h5v1h-5zM4 21h3v1h-3zM9 21h1v1h-1zM12 21h1v1h-1zM15 21h1v1h-1zM17 21h4v1h-4zM23 21h7v1h-7zM3 22h2v1h-2zM6 22h3v1h-3zM10 22h3v1h-3zM15 22h1v1h-1zM17 22h10v1h-10zM28 22h2v1h-2zM10 23h1v1h-1zM19 23h1v1h-1zM22 23h1v1h-1zM26 23h2v1h-2zM29 23h2v1h-2zM2 24h7v1h-7zM11 24h1v1h-1zM13 24h3v1h-3zM20 24h3v1h-3zM24 24h1v1h-1zM26 24h1v1h-1zM28 24h2v1h-2zM2 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM19 25h1v1h-1zM22 25h1v1h-1zM26 25h1v1h-1zM2 26h1v1h-1zM4 26h3v1h-3zM8 26h1v1h-1zM12 26h2v1h-2zM15 26h4v1h-4zM22 26h7v1h-7zM30 26h1v1h-1zM2 27h1v1h-1zM4 27h3v1h-3zM8 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM19 27h1v1h-1zM21 27h1v1h-1zM26 27h4v1h-4zM2 28h1v1h-1zM4 28h3v1h-3zM8 28h1v1h-1zM10 28h4v1h-4zM15 28h1v1h-1zM19 28h1v1h-1zM22 28h1v1h-1zM25 28h1v1h-1zM30 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h6v1h-6zM17 29h1v1h-1zM20 29h4v1h-4zM26 29h2v1h-2zM29 29h1v1h-1zM2 30h7v1h-7zM11 30h2v1h-2zM14 30h3v1h-3zM20 30h3v1h-3zM25 30h1v1h-1zM27 30h1v1h-1zM29 30h1v1h-1z\" fill=\"#0b0b0e\"/></svg>","bbx":"<svg viewBox=\"0 0 41 41\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><rect width=\"41\" height=\"41\" fill=\"#ffffff\"/><path d=\"M2 2h7v1h-7zM10 2h3v1h-3zM15 2h2v1h-2zM18 2h1v1h-1zM21 2h2v1h-2zM28 2h3v1h-3zM32 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM13 3h1v1h-1zM16 3h2v1h-2zM19 3h3v1h-3zM24 3h3v1h-3zM32 3h1v1h-1zM38 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM11 4h3v1h-3zM16 4h1v1h-1zM19 4h2v1h-2zM23 4h1v1h-1zM26 4h1v1h-1zM29 4h1v1h-1zM32 4h1v1h-1zM34 4h3v1h-3zM38 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM17 5h2v1h-2zM20 5h1v1h-1zM23 5h1v1h-1zM27 5h1v1h-1zM29 5h2v1h-2zM32 5h1v1h-1zM34 5h3v1h-3zM38 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h3v1h-3zM19 6h2v1h-2zM28 6h3v1h-3zM32 6h1v1h-1zM34 6h3v1h-3zM38 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h3v1h-3zM18 7h2v1h-2zM21 7h2v1h-2zM26 7h2v1h-2zM30 7h1v1h-1zM32 7h1v1h-1zM38 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h7v1h-7zM10 9h5v1h-5zM17 9h1v1h-1zM23 9h1v1h-1zM25 9h1v1h-1zM28 9h2v1h-2zM2 10h1v1h-1zM6 10h1v1h-1zM8 10h3v1h-3zM13 10h1v1h-1zM18 10h1v1h-1zM22 10h1v1h-1zM25 10h2v1h-2zM30 10h6v1h-6zM38 10h1v1h-1zM2 11h4v1h-4zM9 11h3v1h-3zM13 11h3v1h-3zM19 11h3v1h-3zM24 11h1v1h-1zM26 11h1v1h-1zM29 11h1v1h-1zM34 11h1v1h-1zM37 11h1v1h-1zM2 12h1v1h-1zM5 12h2v1h-2zM8 12h1v1h-1zM13 12h2v1h-2zM17 12h1v1h-1zM21 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM27 12h5v1h-5zM36 12h1v1h-1zM2 13h1v1h-1zM4 13h2v1h-2zM7 13h1v1h-1zM12 13h1v1h-1zM14 13h6v1h-6zM21 13h5v1h-5zM28 13h1v1h-1zM31 13h1v1h-1zM33 13h1v1h-1zM36 13h2v1h-2zM2 14h1v1h-1zM8 14h1v1h-1zM10 14h2v1h-2zM13 14h1v1h-1zM16 14h1v1h-1zM19 14h1v1h-1zM23 14h2v1h-2zM30 14h3v1h-3zM36 14h3v1h-3zM2 15h5v1h-5zM9 15h2v1h-2zM13 15h1v1h-1zM15 15h1v1h-1zM17 15h2v1h-2zM20 15h2v1h-2zM23 15h9v1h-9zM34 15h2v1h-2zM37 15h1v1h-1zM2 16h3v1h-3zM8 16h1v1h-1zM11 16h2v1h-2zM15 16h1v1h-1zM17 16h3v1h-3zM22 16h1v1h-1zM25 16h2v1h-2zM28 16h10v1h-10zM2 17h6v1h-6zM11 17h5v1h-5zM17 17h1v1h-1zM19 17h4v1h-4zM24 17h1v1h-1zM28 17h1v1h-1zM33 17h2v1h-2zM36 17h3v1h-3zM2 18h1v1h-1zM4 18h2v1h-2zM8 18h1v1h-1zM12 18h1v1h-1zM17 18h1v1h-1zM20 18h2v1h-2zM24 18h1v1h-1zM27 18h1v1h-1zM32 18h1v1h-1zM35 18h4v1h-4zM2 19h2v1h-2zM6 19h2v1h-2zM9 19h3v1h-3zM13 19h3v1h-3zM18 19h2v1h-2zM21 19h2v1h-2zM25 19h1v1h-1zM27 19h2v1h-2zM30 19h2v1h-2zM33 19h2v1h-2zM37 19h1v1h-1zM3 20h2v1h-2zM6 20h1v1h-1zM8 20h3v1h-3zM12 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM22 20h2v1h-2zM25 20h3v1h-3zM29 20h1v1h-1zM35 20h1v1h-1zM2 21h1v1h-1zM4 21h4v1h-4zM9 21h1v1h-1zM12 21h2v1h-2zM15 21h2v1h-2zM19 21h1v1h-1zM23 21h4v1h-4zM28 21h1v1h-1zM35 21h3v1h-3zM4 22h1v1h-1zM8 22h1v1h-1zM12 22h1v1h-1zM14 22h1v1h-1zM17 22h1v1h-1zM19 22h1v1h-1zM21 22h2v1h-2zM24 22h2v1h-2zM31 22h3v1h-3zM35 22h2v1h-2zM3 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM18 23h3v1h-3zM24 23h3v1h-3zM28 23h3v1h-3zM33 23h2v1h-2zM38 23h1v1h-1zM3 24h1v1h-1zM5 24h5v1h-5zM12 24h1v1h-1zM15 24h4v1h-4zM20 24h1v1h-1zM23 24h5v1h-5zM29 24h2v1h-2zM33 24h4v1h-4zM3 25h4v1h-4zM9 25h1v1h-1zM21 25h3v1h-3zM26 25h1v1h-1zM33 25h2v1h-2zM36 25h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h3v1h-3zM13 26h2v1h-2zM16 26h3v1h-3zM21 26h2v1h-2zM25 26h2v1h-2zM28 26h2v1h-2zM31 26h2v1h-2zM35 26h4v1h-4zM2 27h2v1h-2zM6 27h1v1h-1zM9 27h3v1h-3zM13 27h1v1h-1zM15 27h1v1h-1zM19 27h3v1h-3zM24 27h2v1h-2zM29 27h3v1h-3zM34 27h2v1h-2zM7 28h4v1h-4zM12 28h1v1h-1zM15 28h1v1h-1zM17 28h1v1h-1zM21 28h1v1h-1zM23 28h8v1h-8zM32 28h1v1h-1zM34 28h1v1h-1zM5 29h1v1h-1zM7 29h1v1h-1zM9 29h3v1h-3zM15 29h5v1h-5zM21 29h3v1h-3zM25 29h2v1h-2zM28 29h1v1h-1zM30 29h1v1h-1zM33 29h1v1h-1zM36 29h3v1h-3zM2 30h4v1h-4zM8 30h4v1h-4zM14 30h3v1h-3zM19 30h1v1h-1zM23 30h2v1h-2zM26 30h1v1h-1zM30 30h6v1h-6zM38 30h1v1h-1zM10 31h1v1h-1zM12 31h4v1h-4zM17 31h2v1h-2zM20 31h1v1h-1zM22 31h7v1h-7zM30 31h1v1h-1zM34 31h1v1h-1zM37 31h1v1h-1zM2 32h7v1h-7zM10 32h1v1h-1zM12 32h2v1h-2zM17 32h3v1h-3zM22 32h1v1h-1zM25 32h1v1h-1zM28 32h1v1h-1zM30 32h1v1h-1zM32 32h1v1h-1zM34 32h1v1h-1zM2 33h1v1h-1zM8 33h1v1h-1zM12 33h2v1h-2zM17 33h1v1h-1zM19 33h3v1h-3zM24 33h1v1h-1zM26 33h1v1h-1zM29 33h2v1h-2zM34 33h5v1h-5zM2 34h1v1h-1zM4 34h3v1h-3zM8 34h1v1h-1zM10 34h1v1h-1zM12 34h1v1h-1zM14 34h1v1h-1zM20 34h2v1h-2zM24 34h2v1h-2zM30 34h7v1h-7zM38 34h1v1h-1zM2 35h1v1h-1zM4 35h3v1h-3zM8 35h1v1h-1zM14 35h2v1h-2zM18 35h1v1h-1zM21 35h2v1h-2zM25 35h1v1h-1zM31 35h3v1h-3zM38 35h1v1h-1zM2 36h1v1h-1zM4 36h3v1h-3zM8 36h1v1h-1zM11 36h3v1h-3zM18 36h1v1h-1zM22 36h1v1h-1zM24 36h2v1h-2zM29 36h2v1h-2zM32 36h1v1h-1zM35 36h2v1h-2zM2 37h1v1h-1zM8 37h1v1h-1zM11 37h5v1h-5zM19 37h2v1h-2zM23 37h1v1h-1zM25 37h1v1h-1zM28 37h2v1h-2zM31 37h1v1h-1zM34 37h1v1h-1zM36 37h2v1h-2zM2 38h7v1h-7zM10 38h1v1h-1zM14 38h2v1h-2zM17 38h1v1h-1zM19 38h1v1h-1zM21 38h1v1h-1zM23 38h1v1h-1zM26 38h1v1h-1zM29 38h1v1h-1zM31 38h1v1h-1zM33 38h1v1h-1zM35 38h1v1h-1zM37 38h2v1h-2z\" fill=\"#0b0b0e\"/></svg>"};
 
 (function () {
@@ -132,7 +140,7 @@ var QRS = {"coffee":"<svg viewBox=\"0 0 33 33\" shape-rendering=\"crispEdges\" a
   var seconds = parseInt(params.get("s") || "10", 10);
   if (!(seconds >= 3 && seconds <= 30)) seconds = 10;
 
-  // BlackBox kendi dilini gönderir; yoksa tarayıcının dili.
+  // BlackBox kendi dilini gonderir; yoksa tarayicinin dili.
   var lang = String(params.get("lang") || navigator.language || "en").replace("_", "-");
   var keys = Object.keys(LOCALES);
   var pick = LOCALES[lang] ? lang : null;
@@ -151,7 +159,7 @@ var QRS = {"coffee":"<svg viewBox=\"0 0 33 33\" shape-rendering=\"crispEdges\" a
   SOCIAL.forEach(function (entry) {
     var card = document.createElement("figure");
     card.innerHTML = '<div class="qr">' + QRS[entry[0]] + '</div>' +
-      '<figcaption>' + entry[1] + '<small>' + entry[2].replace(/^https?:\/\//, "") + '</small></figcaption>';
+      '<figcaption>' + entry[1] + '</figcaption>';
     social.appendChild(card);
   });
 
@@ -172,12 +180,12 @@ var QRS = {"coffee":"<svg viewBox=\"0 0 33 33\" shape-rendering=\"crispEdges\" a
     return;
   }
 
-  host.textContent = target.replace(/^https?:\/\//, "").slice(0, 96);
+  host.textContent = target.replace(/^https?:\/\//, "").slice(0, 90);
   var left = seconds;
   count.textContent = String(left);
   go.textContent = t[3];
 
-  // Reklam betikleri yüklenmese de sayaç ve yönlendirme çalışır.
+  // Reklam betikleri yuklenmese de sayac ve yonlendirme calisir.
   var timer = setInterval(function () {
     left -= 1;
     if (left > 0) {
