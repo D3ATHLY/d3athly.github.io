@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>BlackBox · Bağlantı hazırlanıyor</title>
+<!--
+  BlackBox'ın indirme öncesi sayfası (tek dosya, GitHub Pages).
+
+  Kullanım:  https://d3athly.github.io/ads/?to=<url-encoded adres>&s=<saniye>
+    to  yönlendirilecek adres (yalnızca http/https kabul edilir)
+    s   geri sayım süresi; verilmezse 10, 3..30 arasına sıkıştırılır
+
+  Davranış: reklamlar yüklenirken sayaç işler; süre bitince sayfa kendiliğinden `to` adresine gider.
+  Reklam betiği yüklenmezse ya da engellenirse sayaç yine işler ve yönlendirme yine olur: reklam yüzünden
+  indirme asla kilitlenmez.
+
+  Yayına almak için bu dosyayı `ads` deposuna `index.html` olarak koymak yeterli.
+-->
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; background: #0b0b0e; color: #f2f2f3;
+    font: 18px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex; flex-direction: column; min-height: 100%;
+  }
+  header { display: flex; align-items: center; gap: 16px; padding: 28px 40px 0; }
+  .mark { width: 46px; height: 46px; }
+  .brand { font-size: 22px; font-weight: 700; letter-spacing: .2px; }
+  .brand small { margin-left: 10px; font-size: 13px; font-weight: 500; color: #8a8a94; }
+  main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; padding: 40px; }
+  h1 { margin: 0; font-size: clamp(26px, 4vw, 44px); font-weight: 700; text-align: center; }
+  .sub { margin: 0; max-width: 760px; text-align: center; color: #9a9aa4; font-size: clamp(15px, 1.6vw, 20px); }
+  .count { font-variant-numeric: tabular-nums; font-size: clamp(56px, 10vw, 128px); font-weight: 800; line-height: 1; color: #7ef0d0; }
+  .count.done { color: #f2f2f3; font-size: clamp(28px, 4vw, 46px); }
+  .bar { width: min(680px, 90vw); height: 8px; border-radius: 99px; background: #1c1c21; overflow: hidden; }
+  .bar > i { display: block; height: 100%; width: 0; background: #7ef0d0; transition: width .25s linear; }
+  .ads { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; width: min(980px, 94vw); }
+  .slot { min-height: 180px; border: 1px solid #26262c; border-radius: 16px; background: #111114; padding: 14px; overflow: hidden; }
+  .slot b { display: block; margin-bottom: 8px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #6a6a74; }
+  .go {
+    display: inline-block; padding: 18px 46px; border: 0; border-radius: 14px; cursor: pointer;
+    background: #7ef0d0; color: #08110c; font-size: 20px; font-weight: 800; text-decoration: none;
+  }
+  .go[hidden] { display: none; }
+  .host { color: #8a8a94; font-size: 14px; word-break: break-all; text-align: center; max-width: 760px; }
+  .bad { color: #ff9a9a; }
+</style>
+</head>
+<body>
+<header>
+  <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+    <rect x="2" y="2" width="44" height="44" rx="12" fill="#17171a" stroke="#2a2a2f"/>
+    <path d="M13 33V15h8.5c4 0 6 1.8 6 4.6 0 2-1 3.3-2.8 4 2.4.6 3.8 2.2 3.8 4.5 0 3.1-2.4 4.9-6.6 4.9H13Zm4.6-10.8h3.6c1.6 0 2.4-.6 2.4-1.9s-.8-1.9-2.4-1.9h-3.6v3.8Zm0 7.5h4c1.8 0 2.7-.7 2.7-2.1s-.9-2.1-2.7-2.1h-4v4.2Z" fill="#7ef0d0"/>
+  </svg>
+  <div class="brand">BlackBox <small>indirme bağlantısı</small></div>
+</header>
+
+<main>
+  <h1>Bağlantı hazırlanıyor</h1>
+  <p class="sub">İndirme sayfası birkaç saniye içinde açılacak. Bu sayfa BlackBox'ın reklam gösterimidir; indirilen dosyada ya da kaynak sitede hiçbir değişiklik olmaz.</p>
+  <div class="count" id="count">10</div>
+  <div class="bar"><i id="fill"></i></div>
+
+  <div class="ads">
+    <div class="slot"><b>Sponsor</b>
+      <!-- Monetag / reklam ağı — bu alan -->
+      <script>
+      (function(jkqd){
+      var d = document,
+          s = d.createElement('script'),
+          l = d.currentScript || d.scripts[d.scripts.length - 1];
+      s.settings = jkqd || {};
+      s.src = "\/\/quarrelsomebitter.com\/b.XzVHs\/d\/GolC0_YpWfcE\/neFmy9RuYZXUUlRkrPtTRcp2uMJzkQU4xNEDOEEtKNUzoYDz\/N\/DMgh0LNYQx";
+      s.async = true;
+      s.referrerPolicy = 'no-referrer-when-downgrade';
+      l.parentNode.insertBefore(s, l);
+      })({})
+      </script>
+    </div>
+    <div class="slot"><b>Sponsor</b>
+      <script>
+      (function(jkqd){
+      var d = document,
+          s = d.createElement('script'),
+          l = d.currentScript || d.scripts[d.scripts.length - 1];
+      s.settings = jkqd || {};
+      s.src = "\/\/surefootedpause.com\/cAD\/9.6Zbk2-5\/ltSlWmQH9DNGzVYjwgNLzBMpzWM\/ya0\/3bNdjDAu3AMIzAM\/3w";
+      s.async = true;
+      s.referrerPolicy = 'no-referrer-when-downgrade';
+      l.parentNode.insertBefore(s, l);
+      })({})
+      </script>
+    </div>
+  </div>
+
+  <a class="go" id="go" href="#" hidden>Devam et →</a>
+  <div class="host" id="host"></div>
+</main>
+
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var raw = params.get("to") || "";
+  var seconds = parseInt(params.get("s") || "10", 10);
+  if (!(seconds >= 3 && seconds <= 30)) seconds = 10;
+
+  var count = document.getElementById("count");
+  var fill = document.getElementById("fill");
+  var go = document.getElementById("go");
+  var host = document.getElementById("host");
+  var target = null;
+
+  // Yalnızca http(s): sayfa, eline geçen her metni bir adrese çevirmesin.
+  try {
+    var parsed = new URL(raw);
+    if (parsed.protocol === "http:" || parsed.protocol === "https:") target = parsed.href;
+  } catch (error) {}
+
+  if (!target) {
+    count.textContent = "Bağlantı yok";
+    count.className = "count done bad";
+    host.textContent = "Bu sayfa bir indirme adresi olmadan açıldı. BlackBox'a dönüp tekrar deneyin.";
+    return;
+  }
+
+  host.textContent = target.replace(/^https?:\/\//, "").slice(0, 90);
+
+  var left = seconds;
+  count.textContent = String(left);
+  fill.style.width = "0%";
+
+  // Reklam betikleri yüklenmese de sayaç ve yönlendirme çalışır: reklam, indirmeyi kilitlememeli.
+  var timer = setInterval(function () {
+    left -= 1;
+    if (left > 0) {
+      count.textContent = String(left);
+      fill.style.width = ((seconds - left) / seconds) * 100 + "%";
+      return;
+    }
+    clearInterval(timer);
+    fill.style.width = "100%";
+    count.textContent = "Hazır";
+    count.className = "count done";
+    go.href = target;
+    go.hidden = false;
+    location.replace(target);
+  }, 1000);
+})();
+</script>
+</body>
+</html>
