@@ -137,8 +137,8 @@ var QRS = {"coffee":"<svg viewBox=\"0 0 33 33\" shape-rendering=\"crispEdges\" a
 (function () {
   var params = new URLSearchParams(location.search);
   var raw = params.get("to") || "";
-  var seconds = parseInt(params.get("s") || "10", 10);
-  if (!(seconds >= 3 && seconds <= 30)) seconds = 10;
+  var seconds = parseInt(params.get("s") || "5", 5);
+  if (!(seconds >= 3 && seconds <= 30)) seconds = 5;
 
   // BlackBox kendi dilini gonderir; yoksa tarayicinin dili.
   var lang = String(params.get("lang") || navigator.language || "en").replace("_", "-");
