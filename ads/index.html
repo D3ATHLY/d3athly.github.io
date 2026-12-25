@@ -5,97 +5,250 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
 <title>BlackBox</title>
-<!--
-  BlackBox indirme oncesi sayfasi (tek dosya, GitHub Pages).
 
-  Adres:  https://d3athly.github.io/ads/?to=<url-encoded adres>&s=<saniye>&lang=<dil>
-    to    yonlendirilecek adres (yalnizca http/https)
-    s     geri sayim; 3..30, varsayilan 10
-    lang  BlackBox'in o anki dili; yoksa tarayici dili
-
-  TEK EKRAN: sayfa 100vh'ye oturur, kaydirma yoktur (body overflow:hidden). Konsol tarayicisi 1536x864 gibi
-  bir alanda acar; iki 300x250 sponsor yuvasi ve destek serididir hepsi.
-
-  Geri sayim bitince sayfa kendiliginden `to` adresine gider (location.replace) - tiklamak gerekmez.
-  Reklam betikleri yuklenmezse sayac yine isler ve yonlendirme yine olur.
-
-  Yayin: bu dosyayi `ads` deposuna index.html olarak koy. QR kodlar yerlesiktir, dis servis yok.
--->
 <style>
-  :root { color-scheme: dark; --ink:#f2f2f3; --muted:#9a9aa4; --line:#26262c; --accent:#7ef0d0; }
+  :root {
+    color-scheme: dark;
+    --bg: #06070a; --ink: #f4f5f7; --muted: #9aa1b0; --faint: #6b7280;
+    --line: rgba(255, 255, 255, .09); --line-2: rgba(255, 255, 255, .16);
+    --accent: #7ef0d0; --accent-2: #5fd3ff; --gold: #ffd479; --gold-2: #ffab4c;
+  }
   * { box-sizing: border-box; }
   html, body { height: 100%; }
   body {
-    margin: 0; height: 100vh; overflow: hidden; background: #0b0b0e; color: var(--ink);
+    margin: 0; height: 100vh; overflow: hidden; color: var(--ink);
     font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+    display: grid; grid-template-rows: auto minmax(0, 1fr);
+    background:
+      radial-gradient(900px 600px at 10% -12%, rgba(126, 240, 208, .15), transparent 60%),
+      radial-gradient(900px 620px at 102% -6%, rgba(255, 170, 76, .14), transparent 62%),
+      radial-gradient(900px 640px at 55% 118%, rgba(122, 130, 255, .15), transparent 62%),
+      var(--bg);
   }
-  header { display: flex; align-items: center; gap: 12px; padding: 14px 34px 0; height: 62px; }
-  .mark { width: 34px; height: 34px; flex: none; }
-  .brand { font-size: 18px; font-weight: 700; }
-  .brand small { margin-left: 9px; font-size: 11px; font-weight: 500; color: var(--muted); letter-spacing: .05em; text-transform: uppercase; }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, .025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, .025) 1px, transparent 1px);
+    background-size: 44px 44px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 15%, transparent 78%);
+    mask-image: radial-gradient(ellipse at 50% 45%, #000 15%, transparent 78%);
+  }
+  header, main { position: relative; z-index: 1; }
 
-  main { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 36px; padding: 8px 34px 12px; min-height: 0; }
-  .pitch { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-width: 0; }
-  h1 { margin: 0; font-size: clamp(24px, 3.1vw, 36px); font-weight: 700; text-align: center; }
-  .sub { margin: 0; max-width: 720px; text-align: center; color: var(--muted); font-size: clamp(13px, 1.25vw, 16px); }
-  .count { font-variant-numeric: tabular-nums; font-size: clamp(54px, 7.2vw, 92px); font-weight: 800; line-height: 1; color: var(--accent); }
-  .count.done { color: var(--ink); font-size: clamp(24px, 2.6vw, 34px); }
-  .bar { width: min(560px, 78%); height: 6px; border-radius: 99px; background: #1c1c21; overflow: hidden; }
-  .bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s linear; }
-  .go { display: inline-block; padding: 11px 30px; border: 0; border-radius: 11px; background: var(--accent); color: #08110c; font-size: 16px; font-weight: 800; text-decoration: none; }
+  header { display: flex; align-items: center; gap: 14px; padding: 16px 36px 0; min-height: 72px; }
+  .mark {
+    width: 48px; height: 48px; flex: none; display: block; border-radius: 14px; overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .22);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .5), 0 0 26px rgba(126, 240, 208, .2);
+  }
+  .mark img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .brand { display: flex; align-items: baseline; gap: 10px; font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
+  .brand small {
+    font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--muted); padding: 3px 9px; border: 1px solid var(--line); border-radius: 99px;
+    background: rgba(255, 255, 255, .03);
+  }
+
+  main {
+    display: grid; grid-template-columns: minmax(0, 1fr) clamp(342px, 29vw, 400px);
+    align-items: center; gap: 30px; padding: 2px 36px 22px; min-height: 0;
+  }
+
+  /* Sol: geri sayim + altta iki sponsor kutusu */
+  .left {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: clamp(14px, 2.2vh, 24px); min-width: 0; height: 100%;
+  }
+  .pitch { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; min-width: 0; max-width: 720px; }
+  h1 { margin: 0; font-size: clamp(26px, 2.7vw, 38px); font-weight: 800; letter-spacing: -.025em; line-height: 1.15; }
+  .sub { margin: 0; max-width: 640px; color: var(--muted); font-size: clamp(13px, 1.15vw, 15.5px); line-height: 1.55; }
+  .count {
+    font-variant-numeric: tabular-nums; font-size: clamp(64px, 7.8vw, 108px); font-weight: 800;
+    line-height: .95; letter-spacing: -.045em; filter: drop-shadow(0 10px 34px rgba(126, 240, 208, .22));
+    background: linear-gradient(180deg, #ffffff 8%, #7ef0d0 58%, #46c9ae 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .count.done {
+    background: none; -webkit-background-clip: border-box; background-clip: border-box;
+    -webkit-text-fill-color: currentColor; color: var(--ink); filter: none;
+    font-size: clamp(24px, 2.4vw, 32px); letter-spacing: -.01em; line-height: 1.2;
+  }
+  .count.bad { color: #ff9a9a; }
+  .bar {
+    width: min(520px, 80%); height: 6px; border-radius: 99px; overflow: hidden;
+    background: rgba(255, 255, 255, .08); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .45);
+  }
+  .bar > i {
+    display: block; height: 100%; width: 0; border-radius: inherit;
+    background: linear-gradient(90deg, #7ef0d0, #5fd3ff);
+    box-shadow: 0 0 16px rgba(126, 240, 208, .55); transition: width .25s linear;
+  }
+  .host {
+    color: var(--faint); font: 500 12px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    padding: 5px 12px; border: 1px solid var(--line); border-radius: 99px;
+    background: rgba(255, 255, 255, .03); max-width: min(560px, 88%);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .host:empty { display: none; }
+  .go {
+    display: inline-flex; align-items: center; gap: 8px; padding: 13px 34px; border: 0; border-radius: 14px;
+    background: linear-gradient(135deg, #7ef0d0, #5fd3ff); color: #04110d; font-size: 15.5px; font-weight: 800;
+    text-decoration: none; letter-spacing: .01em; cursor: pointer;
+    box-shadow: 0 12px 30px rgba(126, 240, 208, .28), inset 0 1px 0 rgba(255, 255, 255, .5);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .go:hover { transform: translateY(-2px); box-shadow: 0 16px 38px rgba(126, 240, 208, .36), inset 0 1px 0 rgba(255, 255, 255, .55); }
   .go[hidden] { display: none; }
-  .host { color: var(--muted); font-size: 12px; word-break: break-all; text-align: center; max-width: 640px; }
-  .bad { color: #ff9a9a; }
 
-  .slots { display: grid; grid-template-columns: 300px 300px; gap: 14px; }
-  .slot { position: relative; width: 300px; height: 250px; border: 1px solid var(--line); border-radius: 12px; background: #111114; overflow: hidden; }
-  .slot b { position: absolute; top: 7px; left: 9px; z-index: 2; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #6a6a74; pointer-events: none; }
-  .ad { width: 300px; height: 250px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .ads { display: flex; align-items: center; justify-content: center; gap: 14px; }
+  .ad-card {
+    position: relative; width: 300px; height: 250px; flex: none; border-radius: 18px; overflow: hidden;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .015));
+    border: 1px solid var(--line-2);
+    box-shadow: 0 22px 50px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .06);
+  }
+  .ad { width: 300px; height: 250px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #0d0e12; }
+  .ad-tag {
+    position: absolute; z-index: 6; top: 8px; left: 8px; display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 9px; border-radius: 99px; pointer-events: none;
+    background: rgba(6, 7, 10, .72); border: 1px solid rgba(255, 255, 255, .14);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    color: #c9cedb; font-size: 9.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+  }
+  .ad-tag::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
 
-  footer { display: flex; align-items: center; gap: 18px; padding: 10px 34px 14px; min-height: 0; }
-  .support { display: flex; align-items: center; gap: 14px; border: 1px solid var(--line); border-radius: 14px; background: #111114; padding: 8px 16px 8px 8px; }
-  .support .qr { width: 96px; height: 96px; border-radius: 12px; background: #fff; padding: 6px; flex: none; }
-  .support .qr svg { display: block; width: 100%; height: 100%; }
-  .support b { display: block; font-size: 18px; font-weight: 700; }
-  .support span { display: block; color: var(--muted); font-size: 13px; }
-  .social { display: flex; gap: 12px; }
-  .social figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; background: #0e0e11; }
-  .social .qr { width: 96px; height: 96px; border-radius: 8px; background: #fff; padding: 4px; flex: none; }
-  .social .qr svg { display: block; width: 100%; height: 100%; }
-  .social figcaption { font-size: 13px; font-weight: 600; color: var(--ink); white-space: nowrap; text-align: center; }
+  /* Sag: destek kutusu + sosyal kartlar */
+  .support { display: flex; flex-direction: column; justify-content: center; gap: 12px; min-width: 0; height: 100%; }
+  .coffee {
+    position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 10px;
+    padding: 16px 18px 18px; text-decoration: none; color: inherit; border-radius: 24px;
+    border: 1px solid rgba(255, 212, 121, .26);
+    background:
+      radial-gradient(120% 110% at 50% 0%, rgba(255, 212, 121, .18), transparent 55%),
+      linear-gradient(180deg, rgba(255, 255, 255, .065), rgba(255, 255, 255, .02));
+    box-shadow: 0 26px 60px rgba(0, 0, 0, .48), inset 0 1px 0 rgba(255, 255, 255, .08);
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  .coffee::before {
+    content: ""; position: absolute; top: 0; left: 15%; right: 15%; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 212, 121, .8), transparent);
+  }
+  .coffee:hover {
+    transform: translateY(-3px); border-color: rgba(255, 212, 121, .55);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, .55), 0 0 46px rgba(255, 170, 76, .16), inset 0 1px 0 rgba(255, 255, 255, .1);
+  }
+  .coffee-kicker {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 800;
+    letter-spacing: .16em; text-transform: uppercase; color: var(--gold);
+    text-shadow: 0 0 22px rgba(255, 200, 110, .35); text-align: center;
+  }
+  .coffee-kicker svg { width: 15px; height: 15px; flex: none; }
+  .coffee-qr {
+    width: clamp(140px, 19vh, 190px); aspect-ratio: 1; padding: 10px; border-radius: 20px;
+    background: #fff; box-shadow: 0 14px 34px rgba(0, 0, 0, .4), 0 0 0 1px rgba(0, 0, 0, .05);
+  }
+  .coffee-qr canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; image-rendering: crisp-edges; }
+  .coffee-body { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+  .coffee-body b { font-size: clamp(17px, 1.6vw, 20px); font-weight: 800; letter-spacing: -.01em; color: #fff1d6; }
+  .addr {
+    color: var(--muted); font: 500 11.5px/1.35 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    letter-spacing: .01em; word-break: break-all;
+  }
 
-  /* Dar ekran: tek ekran kuralı ancak burada esner, yoksa icerik kirpilirdi. */
-  @media (max-width: 1180px) {
-    body { height: auto; overflow: auto; }
-    main { grid-template-columns: minmax(0, 1fr); }
-    .slots { grid-template-columns: 300px 300px; justify-content: center; }
-    footer { flex-wrap: wrap; }
+  .socials { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+  .social {
+    grid-column: span 2;
+    position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; text-align: center;
+    gap: 3px; padding: 12px 6px 11px; text-decoration: none; color: inherit; border-radius: 18px;
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .018));
+    box-shadow: 0 16px 38px rgba(0, 0, 0, .32), inset 0 1px 0 rgba(255, 255, 255, .05);
+    transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+  }
+  .social::before {
+    content: ""; position: absolute; top: 0; left: 20%; right: 20%; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .26), transparent);
+  }
+  .social:hover {
+    transform: translateY(-2px); border-color: var(--line-2);
+    background: linear-gradient(180deg, rgba(255, 255, 255, .085), rgba(255, 255, 255, .028));
+    box-shadow: 0 20px 44px rgba(0, 0, 0, .4);
+  }
+  .social.wide { grid-column: span 3; }
+  .social .q {
+    width: clamp(68px, 10.5vh, 96px); aspect-ratio: 1; padding: 5px; border-radius: 12px; flex: none;
+    background: #fff; box-shadow: 0 8px 22px rgba(0, 0, 0, .3);
+  }
+  .social.wide .q { width: clamp(76px, 11.5vh, 104px); }
+  .social .q canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; image-rendering: crisp-edges; }
+  .social b { display: inline-flex; align-items: center; justify-content: center; gap: 5px; margin-top: 5px; font-size: 13.5px; font-weight: 700; letter-spacing: .005em; }
+  .social b svg { width: 13px; height: 13px; flex: none; }
+  .social .phrase { font-size: 10px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; line-height: 1.3; }
+  .social .addr { font-size: 10px; word-break: normal; overflow-wrap: anywhere; }
+  .social.news .phrase { color: #7ef0d0; }
+  .social.telegram .phrase { color: #7fd0ff; }
+  .social.youtube .phrase { color: #ff9aa4; }
+  .social.discord .phrase { color: #b2b6ff; }
+  .social.x .phrase { color: #eef0f4; }
+  .social.news b svg, .social.telegram b svg { color: #6fb8ff; }
+  .social.youtube b svg { color: #ff6b81; }
+  .social.discord b svg { color: #98a2ff; }
+  .social.x b svg { color: #eef0f4; }
+
+  /* Dar veya kisa ekran: tek ekran kurali burada esner, yoksa icerik kirpilirdi. */
+  @media (max-width: 1100px) {
+    body { height: auto; min-height: 100vh; overflow-y: auto; }
+    main { grid-template-columns: minmax(0, 1fr); align-items: start; padding-bottom: 28px; }
+    .left { height: auto; gap: 22px; padding-top: 10px; }
+    .support { height: auto; width: 100%; max-width: 660px; margin: 0 auto; }
+    .coffee-qr { width: 172px; }
+    .social .q { width: 92px; }
+    .social.wide .q { width: 100px; }
+  }
+  @media (max-width: 700px) {
+    header { padding: 16px 18px 0; }
+    main { padding: 8px 18px 24px; gap: 20px; }
+    .ads { flex-wrap: wrap; }
+    .socials { grid-template-columns: 1fr 1fr; }
+    .social, .social.wide { grid-column: span 1; }
+  }
+  @media (max-height: 800px) {
+    body { height: auto; min-height: 100vh; overflow-y: auto; }
+    .left, .support { height: auto; padding-top: 8px; padding-bottom: 16px; }
+    .coffee-qr { width: 140px; }
+    .social .q { width: 74px; }
+    .social.wide .q { width: 86px; }
+  }
+  @media (max-height: 640px) {
+    body { height: auto; min-height: 100vh; overflow-y: auto; }
+    .left, .support { height: auto; padding-top: 8px; padding-bottom: 14px; }
   }
 </style>
 </head>
 <body>
 <header>
-  <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
-    <rect x="2" y="2" width="44" height="44" rx="12" fill="#17171a" stroke="#2a2a2f"/>
-    <path d="M13 33V15h8.5c4 0 6 1.8 6 4.6 0 2-1 3.3-2.8 4 2.4.6 3.8 2.2 3.8 4.5 0 3.1-2.4 4.9-6.6 4.9H13Zm4.6-10.8h3.6c1.6 0 2.4-.6 2.4-1.9s-.8-1.9-2.4-1.9h-3.6v3.8Zm0 7.5h4c1.8 0 2.7-.7 2.7-2.1s-.9-2.1-2.7-2.1h-4v4.2Z" fill="#7ef0d0"/>
-  </svg>
+  <span class="mark"><img src="data:image/png;base64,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" alt="BlackBox logo"></span>
   <div class="brand">BlackBox <small>download link</small></div>
 </header>
 
 <main>
-  <section class="pitch">
-    <h1 id="title">Preparing your link</h1>
-    <p class="sub" id="sub"></p>
-    <div class="count" id="count">10</div>
-    <div class="bar"><i id="fill"></i></div>
-    <div class="host" id="host"></div>
-    <a class="go" id="go" href="#" hidden>Continue</a>
-  </section>
+  <section class="left">
+    <section class="pitch">
+      <h1 id="title">Preparing your link</h1>
+      <p class="sub" id="sub"></p>
+      <div class="count" id="count" aria-live="polite">10</div>
+      <div class="bar"><i id="fill"></i></div>
+      <div class="host" id="host"></div>
+      <a class="go" id="go" href="#" hidden>Continue</a>
+    </section>
 
-  <section class="slots">
-    <div class="slot"><b>Sponsor</b><div class="ad"><script>(function(edvp){
+    <section class="ads" aria-label="Sponsor">
+      <div class="ad-card">
+        <span class="ad-tag">Sponsor</span>
+        <div class="ad"><script>(function(edvp){
 var d = document,
     s = d.createElement('script'),
     l = d.currentScript || d.scripts[d.scripts.length - 1];
@@ -104,41 +257,81 @@ s.src = "//quarrelsomebitter.com/bpXlV.szdVG/l/0-YjWzct/heJmq9xuAZUUllPkOPKTXc/2
 s.async = true;
 s.referrerPolicy = 'no-referrer-when-downgrade';
 l.parentNode.insertBefore(s, l);
-})({})</script></div></div>
-    <div class="slot"><b>Sponsor</b><div class="ad"><script>(function(jkqd){
+})({})</script></div>
+      </div>
+      <div class="ad-card">
+        <span class="ad-tag">Sponsor</span>
+        <div class="ad"><script>(function(wizjad){
 var d = document,
     s = d.createElement('script'),
     l = d.currentScript || d.scripts[d.scripts.length - 1];
-s.settings = jkqd || {};
-s.src = "//surefootedpause.com/cAD/9.6Zbk2-5/ltSlWmQH9DNGzVYjwgNLzBMpzWM/ya0/3bNdjDAu3AMIzAM/3w";
+s.settings = wizjad || {};
+s.src = "\/\/quarrelsomebitter.com\/bzX\/V-sBd.GOls0YYOWBcx\/EeFmn9\/uQZHUIlhkXPNT\/cB2qMNj\/kw5yOQDHUJtZNxzGYXy\/O\/Tvkh4\/OkQB";
 s.async = true;
 s.referrerPolicy = 'no-referrer-when-downgrade';
 l.parentNode.insertBefore(s, l);
-})({})</script></div></div>
+})({})</script></div>
+      </div>
+    </section>
   </section>
-</main>
 
-<footer>
-  <div class="support">
-    <div class="qr"><svg viewBox="0 0 33 33" shape-rendering="crispEdges" aria-hidden="true"><rect width="33" height="33" fill="#ffffff"/><path d="M2 2h7v1h-7zM12 2h2v1h-2zM16 2h1v1h-1zM19 2h3v1h-3zM24 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h3v1h-3zM15 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM11 4h2v1h-2zM14 4h1v1h-1zM17 4h1v1h-1zM21 4h2v1h-2zM24 4h1v1h-1zM26 4h3v1h-3zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM11 5h5v1h-5zM20 5h2v1h-2zM24 5h1v1h-1zM26 5h3v1h-3zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h1v1h-1zM14 6h2v1h-2zM18 6h4v1h-4zM24 6h1v1h-1zM26 6h3v1h-3zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM16 7h6v1h-6zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h7v1h-7zM13 9h2v1h-2zM19 9h2v1h-2zM22 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM13 10h1v1h-1zM19 10h4v1h-4zM26 10h1v1h-1zM29 10h1v1h-1zM6 11h2v1h-2zM9 11h2v1h-2zM12 11h1v1h-1zM14 11h2v1h-2zM17 11h2v1h-2zM23 11h2v1h-2zM27 11h1v1h-1zM30 11h1v1h-1zM5 12h2v1h-2zM8 12h2v1h-2zM11 12h2v1h-2zM16 12h1v1h-1zM18 12h2v1h-2zM23 12h4v1h-4zM28 12h3v1h-3zM3 13h1v1h-1zM6 13h1v1h-1zM10 13h1v1h-1zM13 13h5v1h-5zM19 13h4v1h-4zM26 13h1v1h-1zM29 13h1v1h-1zM3 14h1v1h-1zM8 14h2v1h-2zM11 14h1v1h-1zM13 14h2v1h-2zM16 14h1v1h-1zM22 14h3v1h-3zM27 14h1v1h-1zM29 14h2v1h-2zM2 15h1v1h-1zM4 15h1v1h-1zM6 15h1v1h-1zM11 15h3v1h-3zM16 15h4v1h-4zM22 15h3v1h-3zM27 15h1v1h-1zM30 15h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM8 16h3v1h-3zM15 16h1v1h-1zM18 16h3v1h-3zM24 16h4v1h-4zM29 16h2v1h-2zM2 17h1v1h-1zM5 17h2v1h-2zM9 17h1v1h-1zM11 17h2v1h-2zM17 17h1v1h-1zM19 17h1v1h-1zM21 17h2v1h-2zM25 17h3v1h-3zM29 17h1v1h-1zM3 18h1v1h-1zM8 18h3v1h-3zM12 18h3v1h-3zM17 18h1v1h-1zM19 18h1v1h-1zM22 18h4v1h-4zM27 18h1v1h-1zM29 18h2v1h-2zM3 19h1v1h-1zM9 19h2v1h-2zM12 19h2v1h-2zM15 19h1v1h-1zM18 19h1v1h-1zM22 19h3v1h-3zM27 19h2v1h-2zM30 19h1v1h-1zM2 20h1v1h-1zM5 20h1v1h-1zM7 20h2v1h-2zM14 20h1v1h-1zM16 20h1v1h-1zM22 20h1v1h-1zM24 20h3v1h-3zM29 20h2v1h-2zM3 21h1v1h-1zM9 21h1v1h-1zM12 21h2v1h-2zM15 21h2v1h-2zM18 21h2v1h-2zM22 21h1v1h-1zM24 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM2 22h1v1h-1zM4 22h3v1h-3zM8 22h6v1h-6zM16 22h4v1h-4zM22 22h5v1h-5zM10 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM18 23h2v1h-2zM21 23h2v1h-2zM26 23h1v1h-1zM28 23h3v1h-3zM2 24h7v1h-7zM14 24h2v1h-2zM18 24h1v1h-1zM20 24h3v1h-3zM24 24h1v1h-1zM26 24h2v1h-2zM29 24h2v1h-2zM2 25h1v1h-1zM8 25h1v1h-1zM13 25h1v1h-1zM19 25h2v1h-2zM22 25h1v1h-1zM26 25h2v1h-2zM30 25h1v1h-1zM2 26h1v1h-1zM4 26h3v1h-3zM8 26h1v1h-1zM10 26h1v1h-1zM12 26h2v1h-2zM18 26h2v1h-2zM22 26h5v1h-5zM30 26h1v1h-1zM2 27h1v1h-1zM4 27h3v1h-3zM8 27h1v1h-1zM11 27h3v1h-3zM15 27h1v1h-1zM17 27h3v1h-3zM21 27h2v1h-2zM26 27h1v1h-1zM28 27h3v1h-3zM2 28h1v1h-1zM4 28h3v1h-3zM8 28h1v1h-1zM10 28h7v1h-7zM19 28h4v1h-4zM25 28h3v1h-3zM30 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM15 29h1v1h-1zM19 29h4v1h-4zM24 29h3v1h-3zM29 29h1v1h-1zM2 30h7v1h-7zM10 30h1v1h-1zM12 30h2v1h-2zM15 30h1v1h-1zM17 30h3v1h-3zM21 30h3v1h-3zM26 30h1v1h-1zM29 30h2v1h-2z" fill="#0b0b0e"/></svg></div>
-    <div>
-      <b id="supportTitle">Support BlackBox</b>
-      <span>buymeacoffee.com/BlackBoxPS</span>
-    </div>
-  </div>
-  <div class="social" id="social"></div>
-</footer>
+  <aside class="support">
+    <a class="coffee" href="https://buymeacoffee.com/BlackBoxPS" target="_blank" rel="noopener">
+      <span class="coffee-kicker">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/><path d="M17 10h2a2.5 2.5 0 0 1 0 5h-2"/><path d="M8 3.5c0 1-1 1-1 2M12 3.5c0 1-1 1-1 2"/></svg>
+        <span id="coffeeTitle">Support BlackBox</span>
+      </span>
+      <div class="coffee-qr"><canvas data-qr="coffee" aria-label="Buy Me a Coffee QR"></canvas></div>
+      <div class="coffee-body">
+        <b id="coffeeCta">Buy me a coffee</b>
+        <span class="addr">buymeacoffee.com/BlackBoxPS</span>
+      </div>
+    </a>
+
+    <div class="socials" id="socials"></div>
+  </aside>
+</main>
 
 <script>
 var LOCALES = {"en":["Preparing your link","The download page opens in a few seconds. This page is a BlackBox ad; the file and the source page stay exactly the same.","Ready","Continue","No link","This page was opened without a download address. Go back to BlackBox and try again.","Support BlackBox","Follow"],"tr":["Bağlantı hazırlanıyor","İndirme sayfası birkaç saniye içinde açılacak. Bu sayfa BlackBox'ın reklam gösterimidir; indirilen dosyada ya da kaynak sitede hiçbir değişiklik olmaz.","Hazır","Devam et","Bağlantı yok","Bu sayfa bir indirme adresi olmadan açıldı. BlackBox'a dönüp tekrar deneyin.","BlackBox'a destek ol","Takip et"],"de":["Link wird vorbereitet","Die Download-Seite öffnet in wenigen Sekunden. Diese Seite ist eine BlackBox-Werbung; Datei und Quelle bleiben unverändert.","Bereit","Weiter","Kein Link","Diese Seite wurde ohne Download-Adresse geöffnet. Zurück zu BlackBox und erneut versuchen.","BlackBox unterstützen","Folgen"],"fr":["Préparation du lien","La page de téléchargement s'ouvre dans quelques secondes. Cette page est une publicité BlackBox ; le fichier et la source restent identiques.","Prêt","Continuer","Aucun lien","Cette page a été ouverte sans adresse de téléchargement. Revenez à BlackBox et réessayez.","Soutenir BlackBox","Suivre"],"es":["Preparando tu enlace","La página de descarga se abre en unos segundos. Esta página es un anuncio de BlackBox; el archivo y la fuente no cambian.","Listo","Continuar","Sin enlace","Esta página se abrió sin una dirección de descarga. Vuelve a BlackBox e inténtalo de nuevo.","Apoya a BlackBox","Seguir"],"it":["Preparazione del link","La pagina di download si apre tra pochi secondi. Questa pagina è una pubblicità di BlackBox; file e sorgente restano identici.","Pronto","Continua","Nessun link","Questa pagina è stata aperta senza un indirizzo di download. Torna a BlackBox e riprova.","Sostieni BlackBox","Segui"],"pt-BR":["Preparando seu link","A página de download abre em alguns segundos. Esta página é um anúncio do BlackBox; o arquivo e a fonte não mudam.","Pronto","Continuar","Sem link","Esta página foi aberta sem um endereço de download. Volte ao BlackBox e tente de novo.","Apoie o BlackBox","Seguir"],"pt-PT":["A preparar a ligação","A página de download abre dentro de segundos. Esta página é um anúncio do BlackBox; o ficheiro e a fonte mantêm-se iguais.","Pronto","Continuar","Sem ligação","Esta página foi aberta sem um endereço de download. Volte ao BlackBox e tente novamente.","Apoiar o BlackBox","Seguir"],"nl":["Link wordt voorbereid","De downloadpagina opent over enkele seconden. Deze pagina is een advertentie van BlackBox; het bestand en de bron blijven gelijk.","Klaar","Doorgaan","Geen link","Deze pagina is geopend zonder downloadadres. Ga terug naar BlackBox en probeer opnieuw.","Steun BlackBox","Volgen"],"pl":["Przygotowywanie linku","Strona pobierania otworzy się za kilka sekund. Ta strona to reklama BlackBox; plik i źródło pozostają bez zmian.","Gotowe","Kontynuuj","Brak linku","Ta strona została otwarta bez adresu pobierania. Wróć do BlackBox i spróbuj ponownie.","Wesprzyj BlackBox","Obserwuj"],"ru":["Подготовка ссылки","Страница загрузки откроется через несколько секунд. Это реклама BlackBox; файл и источник не меняются.","Готово","Продолжить","Нет ссылки","Страница открыта без адреса загрузки. Вернитесь в BlackBox и попробуйте снова.","Поддержать BlackBox","Подписаться"],"ar":["جارٍ تجهيز الرابط","ستُفتح صفحة التنزيل بعد ثوانٍ. هذه الصفحة إعلان من BlackBox؛ الملف والمصدر لا يتغيران.","جاهز","متابعة","لا يوجد رابط","فُتحت هذه الصفحة بدون عنوان تنزيل. عد إلى BlackBox وحاول مرة أخرى.","ادعم BlackBox","تابع"],"fa":["در حال آماده‌سازی لینک","صفحه دانلود چند ثانیه دیگر باز می‌شود. این صفحه تبلیغ BlackBox است؛ فایل و منبع تغییری نمی‌کنند.","آماده","ادامه","لینکی نیست","این صفحه بدون نشانی دانلود باز شده است. به BlackBox برگردید و دوباره تلاش کنید.","حمایت از BlackBox","دنبال کنید"],"ur":["لنک تیار ہو رہا ہے","ڈاؤن لوڈ صفحہ چند سیکنڈ میں کھل جائے گا۔ یہ صفحہ BlackBox کا اشتہار ہے؛ فائل اور ذریعہ ویسے ہی رہتے ہیں۔","تیار","جاری رکھیں","کوئی لنک نہیں","یہ صفحہ ڈاؤن لوڈ پتے کے بغیر کھلا ہے۔ BlackBox پر واپس جا کر دوبارہ کوشش کریں۔","BlackBox کی حمایت کریں","فالو کریں"],"hi":["लिंक तैयार हो रहा है","डाउनलोड पेज कुछ सेकंड में खुलेगा। यह पेज BlackBox का विज्ञापन है; फ़ाइल और स्रोत वैसे ही रहते हैं।","तैयार","जारी रखें","कोई लिंक नहीं","यह पेज बिना डाउनलोड पते के खुला है। BlackBox पर वापस जाकर फिर कोशिश करें।","BlackBox का समर्थन करें","फ़ॉलो करें"],"bn":["লিঙ্ক প্রস্তুত হচ্ছে","ডাউনলোড পেজটি কয়েক সেকেন্ডে খুলবে। এই পেজটি BlackBox-এর বিজ্ঞাপন; ফাইল ও উৎস অপরিবর্তিত থাকে।","প্রস্তুত","চালিয়ে যান","কোনো লিঙ্ক নেই","এই পেজটি ডাউনলোড ঠিকানা ছাড়াই খোলা হয়েছে। BlackBox-এ ফিরে আবার চেষ্টা করুন।","BlackBox-কে সমর্থন করুন","অনুসরণ করুন"],"id":["Menyiapkan tautan","Halaman unduhan terbuka dalam beberapa detik. Halaman ini adalah iklan BlackBox; berkas dan sumbernya tidak berubah.","Siap","Lanjutkan","Tidak ada tautan","Halaman ini dibuka tanpa alamat unduhan. Kembali ke BlackBox dan coba lagi.","Dukung BlackBox","Ikuti"],"ja":["リンクを準備しています","ダウンロードページは数秒後に開きます。このページは BlackBox の広告です。ファイルと配布元は変わりません。","準備完了","続ける","リンクがありません","ダウンロード先のない状態で開かれました。BlackBox に戻ってやり直してください。","BlackBox を応援","フォロー"],"zh-Hans":["正在准备链接","下载页面将在几秒后打开。本页是 BlackBox 的广告，文件与来源不会有任何变化。","就绪","继续","没有链接","此页面在没有下载地址的情况下被打开。请返回 BlackBox 重试。","支持 BlackBox","关注"],"zh-Hant":["正在準備連結","下載頁面將在幾秒後開啟。本頁是 BlackBox 的廣告，檔案與來源不會有任何變化。","就緒","繼續","沒有連結","此頁面在沒有下載位址的情況下被開啟。請返回 BlackBox 重試。","支持 BlackBox","追蹤"]};
-var SOCIAL = [["telegram","Telegram","https://t.me/BlackBoxPS5"],["youtube","YouTube","https://youtube.com/@BlackBoxPS"],["discord","Discord","https://discord.gg/uyNHptZUsc"],["bbx","BBX","https://pump.fun/coin/38EDtQs36gXcjnjcdnLbuF1b7PVp4i5sbgF4muJ4pump"]];
-var QRS = {"coffee":"<svg viewBox=\"0 0 33 33\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><rect width=\"33\" height=\"33\" fill=\"#ffffff\"/><path d=\"M2 2h7v1h-7zM12 2h2v1h-2zM16 2h1v1h-1zM19 2h3v1h-3zM24 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h3v1h-3zM15 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM11 4h2v1h-2zM14 4h1v1h-1zM17 4h1v1h-1zM21 4h2v1h-2zM24 4h1v1h-1zM26 4h3v1h-3zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM11 5h5v1h-5zM20 5h2v1h-2zM24 5h1v1h-1zM26 5h3v1h-3zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h1v1h-1zM14 6h2v1h-2zM18 6h4v1h-4zM24 6h1v1h-1zM26 6h3v1h-3zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM16 7h6v1h-6zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h7v1h-7zM13 9h2v1h-2zM19 9h2v1h-2zM22 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM13 10h1v1h-1zM19 10h4v1h-4zM26 10h1v1h-1zM29 10h1v1h-1zM6 11h2v1h-2zM9 11h2v1h-2zM12 11h1v1h-1zM14 11h2v1h-2zM17 11h2v1h-2zM23 11h2v1h-2zM27 11h1v1h-1zM30 11h1v1h-1zM5 12h2v1h-2zM8 12h2v1h-2zM11 12h2v1h-2zM16 12h1v1h-1zM18 12h2v1h-2zM23 12h4v1h-4zM28 12h3v1h-3zM3 13h1v1h-1zM6 13h1v1h-1zM10 13h1v1h-1zM13 13h5v1h-5zM19 13h4v1h-4zM26 13h1v1h-1zM29 13h1v1h-1zM3 14h1v1h-1zM8 14h2v1h-2zM11 14h1v1h-1zM13 14h2v1h-2zM16 14h1v1h-1zM22 14h3v1h-3zM27 14h1v1h-1zM29 14h2v1h-2zM2 15h1v1h-1zM4 15h1v1h-1zM6 15h1v1h-1zM11 15h3v1h-3zM16 15h4v1h-4zM22 15h3v1h-3zM27 15h1v1h-1zM30 15h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM8 16h3v1h-3zM15 16h1v1h-1zM18 16h3v1h-3zM24 16h4v1h-4zM29 16h2v1h-2zM2 17h1v1h-1zM5 17h2v1h-2zM9 17h1v1h-1zM11 17h2v1h-2zM17 17h1v1h-1zM19 17h1v1h-1zM21 17h2v1h-2zM25 17h3v1h-3zM29 17h1v1h-1zM3 18h1v1h-1zM8 18h3v1h-3zM12 18h3v1h-3zM17 18h1v1h-1zM19 18h1v1h-1zM22 18h4v1h-4zM27 18h1v1h-1zM29 18h2v1h-2zM3 19h1v1h-1zM9 19h2v1h-2zM12 19h2v1h-2zM15 19h1v1h-1zM18 19h1v1h-1zM22 19h3v1h-3zM27 19h2v1h-2zM30 19h1v1h-1zM2 20h1v1h-1zM5 20h1v1h-1zM7 20h2v1h-2zM14 20h1v1h-1zM16 20h1v1h-1zM22 20h1v1h-1zM24 20h3v1h-3zM29 20h2v1h-2zM3 21h1v1h-1zM9 21h1v1h-1zM12 21h2v1h-2zM15 21h2v1h-2zM18 21h2v1h-2zM22 21h1v1h-1zM24 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM2 22h1v1h-1zM4 22h3v1h-3zM8 22h6v1h-6zM16 22h4v1h-4zM22 22h5v1h-5zM10 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM18 23h2v1h-2zM21 23h2v1h-2zM26 23h1v1h-1zM28 23h3v1h-3zM2 24h7v1h-7zM14 24h2v1h-2zM18 24h1v1h-1zM20 24h3v1h-3zM24 24h1v1h-1zM26 24h2v1h-2zM29 24h2v1h-2zM2 25h1v1h-1zM8 25h1v1h-1zM13 25h1v1h-1zM19 25h2v1h-2zM22 25h1v1h-1zM26 25h2v1h-2zM30 25h1v1h-1zM2 26h1v1h-1zM4 26h3v1h-3zM8 26h1v1h-1zM10 26h1v1h-1zM12 26h2v1h-2zM18 26h2v1h-2zM22 26h5v1h-5zM30 26h1v1h-1zM2 27h1v1h-1zM4 27h3v1h-3zM8 27h1v1h-1zM11 27h3v1h-3zM15 27h1v1h-1zM17 27h3v1h-3zM21 27h2v1h-2zM26 27h1v1h-1zM28 27h3v1h-3zM2 28h1v1h-1zM4 28h3v1h-3zM8 28h1v1h-1zM10 28h7v1h-7zM19 28h4v1h-4zM25 28h3v1h-3zM30 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM15 29h1v1h-1zM19 29h4v1h-4zM24 29h3v1h-3zM29 29h1v1h-1zM2 30h7v1h-7zM10 30h1v1h-1zM12 30h2v1h-2zM15 30h1v1h-1zM17 30h3v1h-3zM21 30h3v1h-3zM26 30h1v1h-1zM29 30h2v1h-2z\" fill=\"#0b0b0e\"/></svg>","telegram":"<svg viewBox=\"0 0 29 29\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><rect width=\"29\" height=\"29\" fill=\"#ffffff\"/><path d=\"M2 2h7v1h-7zM11 2h5v1h-5zM18 2h1v1h-1zM20 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM12 3h2v1h-2zM15 3h1v1h-1zM17 3h2v1h-2zM20 3h1v1h-1zM26 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM20 4h1v1h-1zM22 4h3v1h-3zM26 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h1v1h-1zM12 5h3v1h-3zM16 5h2v1h-2zM20 5h1v1h-1zM22 5h3v1h-3zM26 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h2v1h-2zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h3v1h-3zM26 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h2v1h-2zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h2v1h-2zM20 7h1v1h-1zM26 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h7v1h-7zM10 9h3v1h-3zM17 9h1v1h-1zM2 10h1v1h-1zM4 10h5v1h-5zM11 10h1v1h-1zM13 10h1v1h-1zM15 10h3v1h-3zM20 10h5v1h-5zM3 11h5v1h-5zM9 11h1v1h-1zM11 11h2v1h-2zM14 11h2v1h-2zM18 11h1v1h-1zM25 11h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM7 12h5v1h-5zM13 12h5v1h-5zM19 12h1v1h-1zM23 12h1v1h-1zM25 12h2v1h-2zM3 13h1v1h-1zM5 13h3v1h-3zM10 13h3v1h-3zM16 13h3v1h-3zM21 13h1v1h-1zM26 13h1v1h-1zM2 14h2v1h-2zM6 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM15 14h2v1h-2zM19 14h4v1h-4zM24 14h3v1h-3zM2 15h3v1h-3zM6 15h1v1h-1zM9 15h1v1h-1zM11 15h2v1h-2zM14 15h3v1h-3zM18 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM25 15h1v1h-1zM2 16h1v1h-1zM6 16h5v1h-5zM17 16h1v1h-1zM19 16h1v1h-1zM21 16h3v1h-3zM25 16h2v1h-2zM2 17h1v1h-1zM4 17h1v1h-1zM6 17h2v1h-2zM10 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM19 17h4v1h-4zM26 17h1v1h-1zM2 18h1v1h-1zM6 18h1v1h-1zM8 18h3v1h-3zM14 18h1v1h-1zM16 18h7v1h-7zM24 18h1v1h-1zM10 19h3v1h-3zM16 19h3v1h-3zM22 19h2v1h-2zM2 20h7v1h-7zM11 20h1v1h-1zM13 20h2v1h-2zM17 20h2v1h-2zM20 20h1v1h-1zM22 20h1v1h-1zM24 20h3v1h-3zM2 21h1v1h-1zM8 21h1v1h-1zM10 21h4v1h-4zM18 21h1v1h-1zM22 21h2v1h-2zM26 21h1v1h-1zM2 22h1v1h-1zM4 22h3v1h-3zM8 22h1v1h-1zM10 22h1v1h-1zM12 22h3v1h-3zM16 22h7v1h-7zM24 22h1v1h-1zM2 23h1v1h-1zM4 23h3v1h-3zM8 23h1v1h-1zM10 23h2v1h-2zM14 23h1v1h-1zM16 23h1v1h-1zM18 23h3v1h-3zM22 23h5v1h-5zM2 24h1v1h-1zM4 24h3v1h-3zM8 24h1v1h-1zM10 24h1v1h-1zM15 24h1v1h-1zM18 24h1v1h-1zM23 24h2v1h-2zM26 24h1v1h-1zM2 25h1v1h-1zM8 25h1v1h-1zM11 25h2v1h-2zM16 25h8v1h-8zM26 25h1v1h-1zM2 26h7v1h-7zM10 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM19 26h8v1h-8z\" fill=\"#0b0b0e\"/></svg>","youtube":"<svg viewBox=\"0 0 33 33\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><rect width=\"33\" height=\"33\" fill=\"#ffffff\"/><path d=\"M2 2h7v1h-7zM10 2h1v1h-1zM12 2h1v1h-1zM15 2h1v1h-1zM17 2h1v1h-1zM20 2h3v1h-3zM24 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM13 3h1v1h-1zM15 3h2v1h-2zM18 3h1v1h-1zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM14 4h1v1h-1zM17 4h1v1h-1zM21 4h1v1h-1zM24 4h1v1h-1zM26 4h3v1h-3zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM11 5h1v1h-1zM13 5h3v1h-3zM17 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h3v1h-3zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h3v1h-3zM14 6h4v1h-4zM19 6h1v1h-1zM21 6h2v1h-2zM24 6h1v1h-1zM26 6h3v1h-3zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h2v1h-2zM17 7h1v1h-1zM19 7h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h7v1h-7zM11 9h2v1h-2zM14 9h2v1h-2zM21 9h2v1h-2zM3 10h7v1h-7zM11 10h1v1h-1zM13 10h1v1h-1zM16 10h1v1h-1zM19 10h1v1h-1zM21 10h1v1h-1zM25 10h2v1h-2zM30 10h1v1h-1zM2 11h2v1h-2zM5 11h3v1h-3zM9 11h2v1h-2zM12 11h3v1h-3zM18 11h1v1h-1zM22 11h7v1h-7zM30 11h1v1h-1zM2 12h3v1h-3zM8 12h1v1h-1zM11 12h1v1h-1zM16 12h1v1h-1zM22 12h3v1h-3zM27 12h2v1h-2zM3 13h1v1h-1zM5 13h1v1h-1zM9 13h2v1h-2zM12 13h1v1h-1zM14 13h1v1h-1zM16 13h1v1h-1zM20 13h2v1h-2zM23 13h2v1h-2zM26 13h2v1h-2zM29 13h1v1h-1zM2 14h1v1h-1zM6 14h1v1h-1zM8 14h3v1h-3zM12 14h3v1h-3zM17 14h3v1h-3zM21 14h1v1h-1zM23 14h1v1h-1zM25 14h1v1h-1zM28 14h3v1h-3zM3 15h3v1h-3zM7 15h1v1h-1zM9 15h2v1h-2zM12 15h1v1h-1zM14 15h4v1h-4zM19 15h1v1h-1zM21 15h4v1h-4zM26 15h2v1h-2zM29 15h2v1h-2zM2 16h2v1h-2zM6 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM24 16h2v1h-2zM2 17h1v1h-1zM10 17h1v1h-1zM15 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM26 17h2v1h-2zM30 17h1v1h-1zM2 18h1v1h-1zM4 18h2v1h-2zM8 18h2v1h-2zM12 18h1v1h-1zM15 18h2v1h-2zM21 18h1v1h-1zM26 18h4v1h-4zM2 19h2v1h-2zM5 19h1v1h-1zM7 19h1v1h-1zM10 19h1v1h-1zM14 19h5v1h-5zM21 19h10v1h-10zM2 20h1v1h-1zM4 20h3v1h-3zM8 20h2v1h-2zM12 20h2v1h-2zM16 20h1v1h-1zM22 20h1v1h-1zM24 20h1v1h-1zM26 20h2v1h-2zM2 21h1v1h-1zM7 21h1v1h-1zM9 21h4v1h-4zM14 21h2v1h-2zM18 21h1v1h-1zM21 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM30 21h1v1h-1zM2 22h1v1h-1zM4 22h2v1h-2zM7 22h2v1h-2zM12 22h3v1h-3zM19 22h1v1h-1zM22 22h5v1h-5zM28 22h1v1h-1zM30 22h1v1h-1zM10 23h1v1h-1zM12 23h3v1h-3zM20 23h3v1h-3zM26 23h2v1h-2zM29 23h2v1h-2zM2 24h7v1h-7zM10 24h1v1h-1zM14 24h2v1h-2zM17 24h2v1h-2zM20 24h3v1h-3zM24 24h1v1h-1zM26 24h1v1h-1zM2 25h1v1h-1zM8 25h1v1h-1zM10 25h4v1h-4zM17 25h2v1h-2zM20 25h3v1h-3zM26 25h2v1h-2zM29 25h2v1h-2zM2 26h1v1h-1zM4 26h3v1h-3zM8 26h1v1h-1zM10 26h1v1h-1zM13 26h5v1h-5zM22 26h7v1h-7zM30 26h1v1h-1zM2 27h1v1h-1zM4 27h3v1h-3zM8 27h1v1h-1zM10 27h1v1h-1zM12 27h2v1h-2zM16 27h2v1h-2zM21 27h3v1h-3zM25 27h1v1h-1zM27 27h2v1h-2zM2 28h1v1h-1zM4 28h3v1h-3zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h4v1h-4zM17 28h13v1h-13zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h2v1h-2zM15 29h1v1h-1zM20 29h1v1h-1zM22 29h2v1h-2zM26 29h2v1h-2zM29 29h1v1h-1zM2 30h7v1h-7zM13 30h2v1h-2zM17 30h1v1h-1zM19 30h1v1h-1zM21 30h1v1h-1zM26 30h1v1h-1z\" fill=\"#0b0b0e\"/></svg>","discord":"<svg viewBox=\"0 0 33 33\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><rect width=\"33\" height=\"33\" fill=\"#ffffff\"/><path d=\"M2 2h7v1h-7zM12 2h6v1h-6zM21 2h2v1h-2zM24 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM13 3h3v1h-3zM18 3h1v1h-1zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h2v1h-2zM20 4h3v1h-3zM24 4h1v1h-1zM26 4h3v1h-3zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM12 5h1v1h-1zM14 5h2v1h-2zM19 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h3v1h-3zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM11 6h2v1h-2zM14 6h1v1h-1zM16 6h1v1h-1zM19 6h1v1h-1zM21 6h1v1h-1zM24 6h1v1h-1zM26 6h3v1h-3zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM12 7h2v1h-2zM16 7h1v1h-1zM18 7h2v1h-2zM21 7h2v1h-2zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h7v1h-7zM12 9h4v1h-4zM17 9h4v1h-4zM22 9h1v1h-1zM3 10h3v1h-3zM7 10h2v1h-2zM12 10h2v1h-2zM15 10h1v1h-1zM18 10h3v1h-3zM22 10h1v1h-1zM28 10h2v1h-2zM3 11h2v1h-2zM7 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM14 11h2v1h-2zM17 11h1v1h-1zM20 11h1v1h-1zM22 11h2v1h-2zM25 11h3v1h-3zM30 11h1v1h-1zM2 12h1v1h-1zM5 12h1v1h-1zM7 12h2v1h-2zM11 12h1v1h-1zM13 12h2v1h-2zM22 12h1v1h-1zM24 12h4v1h-4zM29 12h1v1h-1zM2 13h2v1h-2zM5 13h3v1h-3zM9 13h1v1h-1zM11 13h1v1h-1zM13 13h2v1h-2zM16 13h1v1h-1zM20 13h1v1h-1zM25 13h3v1h-3zM30 13h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM7 14h2v1h-2zM11 14h1v1h-1zM16 14h2v1h-2zM19 14h1v1h-1zM21 14h1v1h-1zM23 14h1v1h-1zM25 14h1v1h-1zM28 14h3v1h-3zM2 15h4v1h-4zM7 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM14 15h6v1h-6zM21 15h1v1h-1zM24 15h2v1h-2zM27 15h2v1h-2zM30 15h1v1h-1zM2 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM10 16h3v1h-3zM14 16h3v1h-3zM18 16h2v1h-2zM21 16h1v1h-1zM25 16h3v1h-3zM29 16h2v1h-2zM3 17h1v1h-1zM6 17h1v1h-1zM10 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM22 17h2v1h-2zM26 17h2v1h-2zM30 17h1v1h-1zM2 18h3v1h-3zM6 18h1v1h-1zM8 18h8v1h-8zM19 18h1v1h-1zM23 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM3 19h1v1h-1zM9 19h1v1h-1zM12 19h2v1h-2zM19 19h1v1h-1zM21 19h3v1h-3zM25 19h1v1h-1zM28 19h1v1h-1zM2 20h1v1h-1zM6 20h3v1h-3zM14 20h1v1h-1zM16 20h1v1h-1zM19 20h1v1h-1zM24 20h5v1h-5zM4 21h3v1h-3zM9 21h1v1h-1zM12 21h1v1h-1zM15 21h1v1h-1zM17 21h4v1h-4zM23 21h7v1h-7zM3 22h2v1h-2zM6 22h3v1h-3zM10 22h3v1h-3zM15 22h1v1h-1zM17 22h10v1h-10zM28 22h2v1h-2zM10 23h1v1h-1zM19 23h1v1h-1zM22 23h1v1h-1zM26 23h2v1h-2zM29 23h2v1h-2zM2 24h7v1h-7zM11 24h1v1h-1zM13 24h3v1h-3zM20 24h3v1h-3zM24 24h1v1h-1zM26 24h1v1h-1zM28 24h2v1h-2zM2 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM19 25h1v1h-1zM22 25h1v1h-1zM26 25h1v1h-1zM2 26h1v1h-1zM4 26h3v1h-3zM8 26h1v1h-1zM12 26h2v1h-2zM15 26h4v1h-4zM22 26h7v1h-7zM30 26h1v1h-1zM2 27h1v1h-1zM4 27h3v1h-3zM8 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM19 27h1v1h-1zM21 27h1v1h-1zM26 27h4v1h-4zM2 28h1v1h-1zM4 28h3v1h-3zM8 28h1v1h-1zM10 28h4v1h-4zM15 28h1v1h-1zM19 28h1v1h-1zM22 28h1v1h-1zM25 28h1v1h-1zM30 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h6v1h-6zM17 29h1v1h-1zM20 29h4v1h-4zM26 29h2v1h-2zM29 29h1v1h-1zM2 30h7v1h-7zM11 30h2v1h-2zM14 30h3v1h-3zM20 30h3v1h-3zM25 30h1v1h-1zM27 30h1v1h-1zM29 30h1v1h-1z\" fill=\"#0b0b0e\"/></svg>","bbx":"<svg viewBox=\"0 0 41 41\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><rect width=\"41\" height=\"41\" fill=\"#ffffff\"/><path d=\"M2 2h7v1h-7zM10 2h3v1h-3zM15 2h2v1h-2zM18 2h1v1h-1zM21 2h2v1h-2zM28 2h3v1h-3zM32 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM13 3h1v1h-1zM16 3h2v1h-2zM19 3h3v1h-3zM24 3h3v1h-3zM32 3h1v1h-1zM38 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM11 4h3v1h-3zM16 4h1v1h-1zM19 4h2v1h-2zM23 4h1v1h-1zM26 4h1v1h-1zM29 4h1v1h-1zM32 4h1v1h-1zM34 4h3v1h-3zM38 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM17 5h2v1h-2zM20 5h1v1h-1zM23 5h1v1h-1zM27 5h1v1h-1zM29 5h2v1h-2zM32 5h1v1h-1zM34 5h3v1h-3zM38 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h3v1h-3zM19 6h2v1h-2zM28 6h3v1h-3zM32 6h1v1h-1zM34 6h3v1h-3zM38 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h3v1h-3zM18 7h2v1h-2zM21 7h2v1h-2zM26 7h2v1h-2zM30 7h1v1h-1zM32 7h1v1h-1zM38 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h7v1h-7zM10 9h5v1h-5zM17 9h1v1h-1zM23 9h1v1h-1zM25 9h1v1h-1zM28 9h2v1h-2zM2 10h1v1h-1zM6 10h1v1h-1zM8 10h3v1h-3zM13 10h1v1h-1zM18 10h1v1h-1zM22 10h1v1h-1zM25 10h2v1h-2zM30 10h6v1h-6zM38 10h1v1h-1zM2 11h4v1h-4zM9 11h3v1h-3zM13 11h3v1h-3zM19 11h3v1h-3zM24 11h1v1h-1zM26 11h1v1h-1zM29 11h1v1h-1zM34 11h1v1h-1zM37 11h1v1h-1zM2 12h1v1h-1zM5 12h2v1h-2zM8 12h1v1h-1zM13 12h2v1h-2zM17 12h1v1h-1zM21 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM27 12h5v1h-5zM36 12h1v1h-1zM2 13h1v1h-1zM4 13h2v1h-2zM7 13h1v1h-1zM12 13h1v1h-1zM14 13h6v1h-6zM21 13h5v1h-5zM28 13h1v1h-1zM31 13h1v1h-1zM33 13h1v1h-1zM36 13h2v1h-2zM2 14h1v1h-1zM8 14h1v1h-1zM10 14h2v1h-2zM13 14h1v1h-1zM16 14h1v1h-1zM19 14h1v1h-1zM23 14h2v1h-2zM30 14h3v1h-3zM36 14h3v1h-3zM2 15h5v1h-5zM9 15h2v1h-2zM13 15h1v1h-1zM15 15h1v1h-1zM17 15h2v1h-2zM20 15h2v1h-2zM23 15h9v1h-9zM34 15h2v1h-2zM37 15h1v1h-1zM2 16h3v1h-3zM8 16h1v1h-1zM11 16h2v1h-2zM15 16h1v1h-1zM17 16h3v1h-3zM22 16h1v1h-1zM25 16h2v1h-2zM28 16h10v1h-10zM2 17h6v1h-6zM11 17h5v1h-5zM17 17h1v1h-1zM19 17h4v1h-4zM24 17h1v1h-1zM28 17h1v1h-1zM33 17h2v1h-2zM36 17h3v1h-3zM2 18h1v1h-1zM4 18h2v1h-2zM8 18h1v1h-1zM12 18h1v1h-1zM17 18h1v1h-1zM20 18h2v1h-2zM24 18h1v1h-1zM27 18h1v1h-1zM32 18h1v1h-1zM35 18h4v1h-4zM2 19h2v1h-2zM6 19h2v1h-2zM9 19h3v1h-3zM13 19h3v1h-3zM18 19h2v1h-2zM21 19h2v1h-2zM25 19h1v1h-1zM27 19h2v1h-2zM30 19h2v1h-2zM33 19h2v1h-2zM37 19h1v1h-1zM3 20h2v1h-2zM6 20h1v1h-1zM8 20h3v1h-3zM12 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM22 20h2v1h-2zM25 20h3v1h-3zM29 20h1v1h-1zM35 20h1v1h-1zM2 21h1v1h-1zM4 21h4v1h-4zM9 21h1v1h-1zM12 21h2v1h-2zM15 21h2v1h-2zM19 21h1v1h-1zM23 21h4v1h-4zM28 21h1v1h-1zM35 21h3v1h-3zM4 22h1v1h-1zM8 22h1v1h-1zM12 22h1v1h-1zM14 22h1v1h-1zM17 22h1v1h-1zM19 22h1v1h-1zM21 22h2v1h-2zM24 22h2v1h-2zM31 22h3v1h-3zM35 22h2v1h-2zM3 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM18 23h3v1h-3zM24 23h3v1h-3zM28 23h3v1h-3zM33 23h2v1h-2zM38 23h1v1h-1zM3 24h1v1h-1zM5 24h5v1h-5zM12 24h1v1h-1zM15 24h4v1h-4zM20 24h1v1h-1zM23 24h5v1h-5zM29 24h2v1h-2zM33 24h4v1h-4zM3 25h4v1h-4zM9 25h1v1h-1zM21 25h3v1h-3zM26 25h1v1h-1zM33 25h2v1h-2zM36 25h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h3v1h-3zM13 26h2v1h-2zM16 26h3v1h-3zM21 26h2v1h-2zM25 26h2v1h-2zM28 26h2v1h-2zM31 26h2v1h-2zM35 26h4v1h-4zM2 27h2v1h-2zM6 27h1v1h-1zM9 27h3v1h-3zM13 27h1v1h-1zM15 27h1v1h-1zM19 27h3v1h-3zM24 27h2v1h-2zM29 27h3v1h-3zM34 27h2v1h-2zM7 28h4v1h-4zM12 28h1v1h-1zM15 28h1v1h-1zM17 28h1v1h-1zM21 28h1v1h-1zM23 28h8v1h-8zM32 28h1v1h-1zM34 28h1v1h-1zM5 29h1v1h-1zM7 29h1v1h-1zM9 29h3v1h-3zM15 29h5v1h-5zM21 29h3v1h-3zM25 29h2v1h-2zM28 29h1v1h-1zM30 29h1v1h-1zM33 29h1v1h-1zM36 29h3v1h-3zM2 30h4v1h-4zM8 30h4v1h-4zM14 30h3v1h-3zM19 30h1v1h-1zM23 30h2v1h-2zM26 30h1v1h-1zM30 30h6v1h-6zM38 30h1v1h-1zM10 31h1v1h-1zM12 31h4v1h-4zM17 31h2v1h-2zM20 31h1v1h-1zM22 31h7v1h-7zM30 31h1v1h-1zM34 31h1v1h-1zM37 31h1v1h-1zM2 32h7v1h-7zM10 32h1v1h-1zM12 32h2v1h-2zM17 32h3v1h-3zM22 32h1v1h-1zM25 32h1v1h-1zM28 32h1v1h-1zM30 32h1v1h-1zM32 32h1v1h-1zM34 32h1v1h-1zM2 33h1v1h-1zM8 33h1v1h-1zM12 33h2v1h-2zM17 33h1v1h-1zM19 33h3v1h-3zM24 33h1v1h-1zM26 33h1v1h-1zM29 33h2v1h-2zM34 33h5v1h-5zM2 34h1v1h-1zM4 34h3v1h-3zM8 34h1v1h-1zM10 34h1v1h-1zM12 34h1v1h-1zM14 34h1v1h-1zM20 34h2v1h-2zM24 34h2v1h-2zM30 34h7v1h-7zM38 34h1v1h-1zM2 35h1v1h-1zM4 35h3v1h-3zM8 35h1v1h-1zM14 35h2v1h-2zM18 35h1v1h-1zM21 35h2v1h-2zM25 35h1v1h-1zM31 35h3v1h-3zM38 35h1v1h-1zM2 36h1v1h-1zM4 36h3v1h-3zM8 36h1v1h-1zM11 36h3v1h-3zM18 36h1v1h-1zM22 36h1v1h-1zM24 36h2v1h-2zM29 36h2v1h-2zM32 36h1v1h-1zM35 36h2v1h-2zM2 37h1v1h-1zM8 37h1v1h-1zM11 37h5v1h-5zM19 37h2v1h-2zM23 37h1v1h-1zM25 37h1v1h-1zM28 37h2v1h-2zM31 37h1v1h-1zM34 37h1v1h-1zM36 37h2v1h-2zM2 38h7v1h-7zM10 38h1v1h-1zM14 38h2v1h-2zM17 38h1v1h-1zM19 38h1v1h-1zM21 38h1v1h-1zM23 38h1v1h-1zM26 38h1v1h-1zM29 38h1v1h-1zM31 38h1v1h-1zM33 38h1v1h-1zM35 38h1v1h-1zM37 38h2v1h-2z\" fill=\"#0b0b0e\"/></svg>"};
+// Yeni etiketler: destek basligi, kahve CTA, Telegram Duyuru adi, "katilin" ve "takip edin".
+var EXTRA = {"en":{"title":"Support BlackBox","coffee":"Buy me a coffee","news":"Telegram News","join":"Join us","follow":"Follow us"},"tr":{"title":"BlackBox’a destek ol","coffee":"Bir kahve ısmarla","news":"Telegram Duyuru","join":"Bize katılın","follow":"Bizi takip edin"},"de":{"title":"BlackBox unterstützen","coffee":"Kaffee spendieren","news":"Telegram News","join":"Tritt uns bei","follow":"Folge uns"},"fr":{"title":"Soutenir BlackBox","coffee":"Offrez-moi un café","news":"Telegram News","join":"Rejoignez-nous","follow":"Suivez-nous"},"es":{"title":"Apoya a BlackBox","coffee":"Invítame un café","news":"Telegram News","join":"Únete a nosotros","follow":"Síguenos"},"it":{"title":"Sostieni BlackBox","coffee":"Offrimi un caffè","news":"Telegram News","join":"Unisciti a noi","follow":"Seguici"},"pt-BR":{"title":"Apoie o BlackBox","coffee":"Pague um café","news":"Telegram News","join":"Junte-se a nós","follow":"Siga-nos"},"pt-PT":{"title":"Apoia o BlackBox","coffee":"Paga um café","news":"Telegram News","join":"Junta-te a nós","follow":"Segue-nos"},"nl":{"title":"Steun BlackBox","coffee":"Trakteer op koffie","news":"Telegram News","join":"Doe mee","follow":"Volg ons"},"pl":{"title":"Wesprzyj BlackBox","coffee":"Postaw kawę","news":"Telegram – aktualności","join":"Dołącz do nas","follow":"Obserwuj nas"},"ru":{"title":"Поддержать BlackBox","coffee":"Угостить кофе","news":"Telegram News","join":"Присоединяйтесь к нам","follow":"Подписывайтесь на нас"},"ar":{"title":"ادعم BlackBox","coffee":"ادعني على قهوة","news":"أخبار Telegram","join":"انضم إلينا","follow":"تابعنا"},"fa":{"title":"از BlackBox حمایت کنید","coffee":"یک قهوه مهمانم کن","news":"اخبار Telegram","join":"به ما بپیوندید","follow":"ما را دنبال کنید"},"ur":{"title":"BlackBox کی حمایت کریں","coffee":"ایک کافی پلائیں","news":"Telegram خبریں","join":"ہمارے ساتھ شامل ہوں","follow":"ہمیں فالو کریں"},"hi":{"title":"BlackBox का समर्थन करें","coffee":"कॉफ़ी पिलाएँ","news":"Telegram समाचार","join":"हमसे जुड़ें","follow":"हमें फ़ॉलो करें"},"bn":{"title":"BlackBox সমর্থন করুন","coffee":"এক কাপ কফি খাওয়ান","news":"Telegram সংবাদ","join":"আমাদের সাথে যোগ দিন","follow":"আমাদের অনুসরণ করুন"},"id":{"title":"Dukung BlackBox","coffee":"Traktir kopi","news":"Berita Telegram","join":"Gabung dengan kami","follow":"Ikuti kami"},"ja":{"title":"BlackBox を支援する","coffee":"コーヒーをおごる","news":"Telegram ニュース","join":"ぜひ参加してください","follow":"フォローしてください"},"zh-Hans":{"title":"支持 BlackBox","coffee":"请喝杯咖啡","news":"Telegram 资讯","join":"加入我们","follow":"关注我们"},"zh-Hant":{"title":"支持 BlackBox","coffee":"請喝杯咖啡","news":"Telegram 新聞","join":"加入我們","follow":"追蹤我們"}};
+
+// QR kodlari: n x n modul, bitler satir satir (1 = koyu). Canvas'a cizilir; SVG gomulu degil.
+var QRS = {"coffee":{"n":33,"b":"AAAAAAAAAAAP4yc/hBch0ELppGuhdPhl0LqM8uhBFfkEP6qq/gADDQAKoQeJAG1sMkBtix7gkT7xIENaDlhUOeckCuE49hMsKzoEO5T1gg2kc0JYKC5ggm2UoLvzz4AAVWxcP4MuthBCDRkLqwz4hdOuxcLr+echBAj3IP613JgAAAAAAAAAAAA="},"telegram":{"n":29,"b":"AAAAAAAAAA/ny/hBGtBC6qi6F1dl0LrAroQWrQQ/qq/gAcIAC+Vz4D62QIKffRYLnHIQypZ7h0t0qCPgV2FZUPEIuL+gAHHGA/lmrhBeEZC6u/oF1ld8LqEhoQTH+Q/oV/gAAAAAAAAAAA=="},"telegramNews":{"n":49,"b":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP5L+p8/gEEn9sVQQC62ekYroBddZ5F10Aun4DvC6AQT9+7lBAP6qqqq/gAAOp91AAAbd2DvhgAGOl0zmMAJ5kKWFMAOCZ/2/LANcelIDxgADM75GvAA7wrZSYABAs7rUpwAV6ZO90CAPKG1UCQAB78+akagHYsc3/3ADnQqspqAAsLe+nKgAgr4IeNAAWpJzrzOAPv6wvnvAB44ajllABPU5uxnAAWE0CQhwAt9E1MTyATgmM4BTANISv6lBgGC9Jk/RgDr8lYB/4AAZ4i1RgA/r6O/qgAQQ4T1scALrcCFb/gF1EtD6LgC6Jp0Q2YBBDrMoxUA/nA3sc4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="},"youtube":{"n":33,"b":"AAAAAAAAAAAP6lO/hBC0EELoJEuhdLqV0LrvWuhBVqUEP6qq/gANgwAH9SUYhu3Ef0OJCDmAo1RtoIu51Tg6169sMqoKwBAQlJkLMmEPBqR8/8LsyCsBC9klELY4T6gAXBxsP6NuoBBeNxsLqfD+hdWY6wLq9//BBYhZoP4ZUIAAAAAAAAAAAAA="},"discord":{"n":33,"b":"AAAAAAAAAAAP4/G/hBTkEELqwOuhdFiV0LpqUuhBGW0EP6qq/gAHvQAHY06DAyppbkJZYC9BurRDkFZDVTh6l+m0Kru0dgkSQZkOv8RVAgmC6QI4KQ+AckvP4G7l/7AAQCRsP5cOrBBSiRALo3j+hdVCh4Lr0SQhBfp5oP5uOVAAAAAAAAAAAAA="},"x":{"n":29,"b":"AAAAAAAAAA/r4/hBYVBC6p66F0WV0LrOroQTJQQ/qq/gAGkACfpsuH69h4AKnDIXAznwhmGghwVUSDD4y+EyEq0JYc+wAEtFg/u6ohBW0RC6v/gF1k8MLpyz4QTQNw/tSEgAAAAAAAAAAA=="}};
+
+// Sag kolon: once Buy Me a Coffee, sonra iki Telegram kanali yan yana, altinda YouTube ve Discord.
+var SOCIALS = [
+  { key: "telegramNews", cls: "news wide", glyph: "telegram", href: "https://t.me/BlackBoxPSNews", nameKey: "news", phrase: "join" },
+  { key: "telegram", cls: "telegram wide", glyph: "telegram", href: "https://t.me/BlackBoxPS5", name: "Telegram", phrase: "join" },
+  { key: "youtube", cls: "youtube", glyph: "youtube", href: "https://youtube.com/@BlackBoxPS", name: "YouTube", phrase: "follow" },
+  { key: "discord", cls: "discord", glyph: "discord", href: "https://discord.gg/uyNHptZUsc", name: "Discord", phrase: "join" },
+  { key: "x", cls: "x", glyph: "", href: "https://x.com/BlackBoxPS", name: "X", phrase: "follow" }
+];
+var GLYPHS = {
+  telegram: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.4 2.1 18.9 21c-.26 1.34-.97 1.67-1.96 1.04l-5.43-4-2.62 2.52c-.29.29-.53.53-1.08.53l.39-5.53 10.07-9.1c.44-.39-.1-.61-.68-.22L5.15 14.1.02 12.5 22.4 2.1z"/></svg>',
+  youtube: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.12C19.55 3.57 12 3.57 12 3.57s-7.55 0-9.4.51A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2 169 169 0 0 0 9.4.51s7.55 0 9.4-.51a3 3 0 0 0 2.1-2A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12z"/></svg>',
+  discord: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.2a17.8 17.8 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.9 9.1.2 13.7.6 18.2a19.9 19.9 0 0 0 6 3l1.3-1.8a12 12 0 0 1-1.9-.9l.5-.4a14 14 0 0 0 11 0l.5.4a12 12 0 0 1-1.9.9l1.3 1.8a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.8-3.1-13.8zM8.6 15.4c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2zm6.8 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2z"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2.1h3.4l-7.4 8.5L23.6 22h-6.8l-5.3-7-6.1 7H2l7.9-9.1L1.6 2.1h7L13.4 8.6l5.5-6.5Zm-1.2 17.8h1.9L7.3 4h-2l12.4 15.9Z"/></svg>'
+};
+
+function paintQR(canvas, key) {
+  var q = QRS[key];
+  if (!q || !canvas) return;
+  var n = q.n, bin = atob(q.b), ctx = canvas.getContext("2d");
+  canvas.width = n; canvas.height = n;
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, n, n);
+  ctx.fillStyle = "#0b0b0e";
+  for (var i = 0; i < n * n; i++) {
+    if ((bin.charCodeAt(i >> 3) >> (7 - (i & 7))) & 1) ctx.fillRect(i % n, (i / n) | 0, 1, 1);
+  }
+}
 
 (function () {
   var params = new URLSearchParams(location.search);
   var raw = params.get("to") || "";
-  var seconds = parseInt(params.get("s") || "5", 5);
-  if (!(seconds >= 3 && seconds <= 30)) seconds = 5;
+  var seconds = parseInt(params.get("s") || "10", 10);
+  if (!(seconds >= 3 && seconds <= 30)) seconds = 10;
 
   // BlackBox kendi dilini gonderir; yoksa tarayicinin dili.
   var lang = String(params.get("lang") || navigator.language || "en").replace("_", "-");
@@ -147,20 +340,49 @@ var QRS = {"coffee":"<svg viewBox=\"0 0 33 33\" shape-rendering=\"crispEdges\" a
   if (!pick) pick = keys.find(function (key) { return key.toLowerCase() === lang.toLowerCase(); });
   if (!pick) pick = keys.find(function (key) { return key.split("-")[0] === lang.split("-")[0]; });
   if (!pick && lang.split("-")[0] === "pt") pick = "pt-BR";
+  if (!pick) pick = "en";
   var t = LOCALES[pick] || LOCALES.en;
+  var x = EXTRA[pick] || EXTRA.en;
   document.documentElement.lang = pick;
   if (/^(ar|fa|ur)/.test(pick)) document.documentElement.dir = "rtl";
 
   document.getElementById("title").textContent = t[0];
   document.getElementById("sub").textContent = t[1];
-  document.getElementById("supportTitle").textContent = t[6];
+  document.getElementById("coffeeTitle").textContent = x.title;
+  document.getElementById("coffeeCta").textContent = x.coffee;
 
-  var social = document.getElementById("social");
-  SOCIAL.forEach(function (entry) {
-    var card = document.createElement("figure");
-    card.innerHTML = '<div class="qr">' + QRS[entry[0]] + '</div>' +
-      '<figcaption>' + entry[1] + '</figcaption>';
-    social.appendChild(card);
+  var socials = document.getElementById("socials");
+  SOCIALS.forEach(function (entry) {
+    var card = document.createElement("a");
+    card.className = "social " + entry.cls;
+    card.href = entry.href;
+    card.target = "_blank";
+    card.rel = "noopener";
+    card.title = entry.href;
+    var glyph = GLYPHS[entry.glyph] || "";
+    card.innerHTML =
+      '<div class="q"><canvas></canvas></div>' +
+      '<b>' + glyph + '<span></span></b>' +
+      '<span class="phrase"></span>' +
+      '<span class="addr"></span>';
+    card.querySelector("b span").textContent = entry.nameKey === "news" ? x.news : entry.name;
+    card.querySelector(".phrase").textContent = entry.phrase === "follow" ? x.follow : x.join;
+    var addrEl = card.querySelector(".addr");
+    var addrText = entry.href.replace(/^https?:\/\//, "");
+    var cut = addrText.indexOf("/");
+    if (cut > 0) {
+      addrEl.textContent = addrText.slice(0, cut + 1);
+      addrEl.appendChild(document.createElement("wbr"));
+      addrEl.appendChild(document.createTextNode(addrText.slice(cut + 1)));
+    } else {
+      addrEl.textContent = addrText;
+    }
+    paintQR(card.querySelector("canvas"), entry.key);
+    socials.appendChild(card);
+  });
+
+  document.querySelectorAll("canvas[data-qr]").forEach(function (canvas) {
+    paintQR(canvas, canvas.getAttribute("data-qr"));
   });
 
   var count = document.getElementById("count");
