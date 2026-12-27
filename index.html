@@ -1,45 +1,127 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#05060a">
-  <title>BlackBox — Your PS5 library, in one black box</title>
-  <meta name="description" content="BlackBox is a homebrew storefront and download manager for PS5: a live PS5 &amp; PS4 catalog, downloads in every format, and a phone panel — all in one app.">
+  <title data-i18n="metaTitle">BlackBox — Your PS5 library, in one black box</title>
+  <meta name="description" data-i18n="metaDesc" content="BlackBox is a homebrew storefront and download manager for PS5: a live PS5 &amp; PS4 catalog, downloads in every format, and a phone panel.">
   <link rel="canonical" href="https://d3athly.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="BlackBox — Your PS5 library, in one black box">
   <meta property="og:description" content="A homebrew storefront and download manager for PS5. Free, open source, built for the controller.">
-  <meta property="og:image" content="assets/og.jpg">
+  <meta property="og:image" content="https://d3athly.github.io/assets/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="BlackBox — Your PS5 library, in one black box">
   <meta name="twitter:description" content="A homebrew storefront and download manager for PS5.">
-  <meta name="twitter:image" content="assets/og.jpg">
+  <meta name="twitter:image" content="https://d3athly.github.io/assets/og.jpg">
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    /* set the theme before first paint (saved choice → system → dark) */
+    (function(){
+      var t = null;
+      try { t = localStorage.getItem('bb-theme'); } catch(e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
   <style>
     :root{
       color-scheme:dark;
       --bg:#05060a;
       --text:#f3f5fb;
+      --strong:#ffffff;
+      --soft:#b9c2d4;
       --muted:#98a2b7;
+      --muted2:#c4ccdb;
       --line:rgba(255,255,255,.09);
       --line-2:rgba(255,255,255,.16);
+      --surface:rgba(255,255,255,.04);
+      --surface-hover:rgba(255,255,255,.08);
+      --header-bg:rgba(5,6,10,.82);
+      --menu-bg:#0b0f19;
+      --card-a:rgba(18,23,37,.85);
+      --card-b:rgba(9,12,20,.92);
+      --step-a:rgba(17,22,36,.88);
+      --step-b:rgba(8,11,18,.94);
+      --card-shadow:none;
+      --code-bg:rgba(255,255,255,.08);
+      --code-fg:#e6eefb;
+      --chip-bg:rgba(255,255,255,.03);
+      --chip-fg:#c4ccdb;
+      --tree-bg:rgba(5,7,12,.55);
+      --tree-fg:#c6d0e2;
+      --art-bg:rgba(10,13,22,.65);
+      --art-shadow:0 40px 90px -30px rgba(0,0,0,.85);
+      --step-p:#aeb8ca;
+      --note-fg:#bfc9c4;
+      --icon-fg:#dbe2ef;
+      --chat-a:rgba(28,44,74,.8);
+      --chat-b:rgba(12,16,28,.95);
+      --cof-a:rgba(22,42,40,.7);
+      --cof-b:rgba(10,13,22,.95);
+      --strong-fg:#f3f6fc;
       --mint:#9debd0;
       --cyan:#a6e9ef;
       --peri:#82acf6;
       --violet:#b683f9;
       --grad:linear-gradient(110deg,var(--mint) 0%,var(--cyan) 32%,var(--peri) 66%,var(--violet) 100%);
-      --max:1120px;
+      --grad-text:linear-gradient(110deg,#e8fff6 0%,#bfe6ff 30%,#a9c4ff 62%,#d5b8ff 100%);
+      --max:1140px;
       --font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
       --display:'Space Grotesk','Inter',system-ui,sans-serif;
     }
+    [data-theme="light"]{
+      color-scheme:light;
+      --bg:#f2f5fb;
+      --text:#0c1018;
+      --strong:#0b0e15;
+      --soft:#39445a;
+      --muted:#5b6679;
+      --muted2:#39445a;
+      --line:rgba(10,14,25,.1);
+      --line-2:rgba(10,14,25,.18);
+      --surface:#ffffff;
+      --surface-hover:rgba(10,14,25,.06);
+      --header-bg:rgba(244,247,252,.86);
+      --menu-bg:#ffffff;
+      --card-a:#ffffff;
+      --card-b:#ffffff;
+      --step-a:#ffffff;
+      --step-b:#ffffff;
+      --card-shadow:0 16px 40px -26px rgba(25,40,90,.35);
+      --code-bg:rgba(10,14,25,.07);
+      --code-fg:#16203a;
+      --chip-bg:#ffffff;
+      --chip-fg:#39445a;
+      --tree-bg:#f5f8fd;
+      --tree-fg:#26324a;
+      --art-bg:#ffffff;
+      --art-shadow:0 30px 70px -34px rgba(30,45,95,.4);
+      --step-p:#48536a;
+      --note-fg:#3e4a44;
+      --icon-fg:#39445a;
+      --chat-a:#dbe8ff;
+      --chat-b:#ffffff;
+      --cof-a:#dcf7ee;
+      --cof-b:#ffffff;
+      --strong-fg:#0b0e15;
+      --mint:#0b8a70;
+      --cyan:#0a8796;
+      --peri:#3e6fd6;
+      --violet:#7a4cd6;
+      --grad:linear-gradient(110deg,#3fd0ab 0%,#4fc3e3 32%,#7fa6f7 66%,#b18cf7 100%);
+      --grad-text:linear-gradient(110deg,#0b8a70 0%,#1b7fc4 34%,#4367d8 64%,#7a4cd6 100%);
+    }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth;scroll-padding-top:88px;overflow-x:clip;-webkit-text-size-adjust:100%}
-    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.62 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.62 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip;transition:background-color .25s,color .25s}
     a{color:inherit}
     img{display:block;max-width:100%}
     .container{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
@@ -50,189 +132,216 @@
       radial-gradient(ellipse 45% 40% at 94% 2%,rgba(182,131,249,.16),transparent 66%),
       radial-gradient(ellipse 55% 45% at 50% 112%,rgba(157,235,208,.09),transparent 62%);
     }
+    [data-theme="light"] .bg{background:
+      radial-gradient(ellipse 60% 42% at 10% -8%,rgba(157,235,208,.55),transparent 62%),
+      radial-gradient(45% 40% at 94% 2%,rgba(182,131,249,.28),transparent 66%),
+      radial-gradient(ellipse 55% 45% at 50% 112%,rgba(130,172,246,.3),transparent 62%);
+    }
     .progress{position:fixed;left:0;top:0;z-index:60;height:3px;width:0;background:var(--grad);box-shadow:0 0 16px rgba(157,235,208,.55)}
+    html[dir="rtl"] .progress{left:auto;right:0}
 
     /* buttons */
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 20px;border-radius:13px;border:1px solid var(--line-2);background:rgba(255,255,255,.04);color:#fff;font:600 .9rem var(--font);text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 20px;border-radius:13px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .9rem var(--font);text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
     .btn svg{width:17px;height:17px;flex:none}
-    .btn:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.34);background:rgba(255,255,255,.08)}
-    .btn-grad{border:0;background:var(--grad);color:#06080d;box-shadow:0 12px 28px -12px rgba(157,235,208,.55)}
-    .btn-grad:hover{border-color:transparent;background:var(--grad);box-shadow:0 16px 36px -12px rgba(157,235,208,.7)}
+    .btn:hover{transform:translateY(-2px);border-color:var(--line-2);background:var(--surface-hover)}
+    .btn-grad{border:0;background:var(--grad);color:#06080d;box-shadow:0 12px 28px -12px rgba(77,205,180,.5)}
+    .btn-grad:hover{border-color:transparent;background:var(--grad);box-shadow:0 16px 36px -12px rgba(77,205,180,.65)}
     .btn-sm{min-height:38px;padding:0 15px;border-radius:10px;font-size:.84rem}
     .btn-lg{min-height:54px;padding:0 26px;font-size:.96rem;border-radius:15px}
     :focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:8px}
 
     /* header */
     .topbar{position:sticky;top:0;z-index:40;transition:background .3s,border-color .3s}
-    .topbar.scrolled{background:rgba(5,6,10,.78);border-bottom:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-    .nav{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex:none}
-    .brand img{width:40px;height:40px;border-radius:11px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+    .topbar.scrolled{background:var(--header-bg);border-bottom:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+    .nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex:none;color:var(--strong)}
+    .brand img{width:40px;height:40px;border-radius:11px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
     .brand b{font:700 .86rem var(--display);letter-spacing:.2em}
-    .navlinks{display:flex;align-items:center;gap:28px}
-    .navlinks a{color:#cdd4e2;text-decoration:none;font-size:.9rem;font-weight:500;transition:color .2s}
-    .navlinks a:hover{color:#fff}
-    .navright{display:flex;align-items:center;gap:9px}
+    .navlinks{display:flex;align-items:center;gap:26px}
+    .navlinks a{color:var(--muted2);text-decoration:none;font-size:.9rem;font-weight:500;transition:color .2s}
+    .navlinks a:hover{color:var(--strong)}
+    .navright{display:flex;align-items:center;gap:10px;min-width:0}
+    .tools{display:flex;align-items:center;gap:6px;flex:none}
+    .lang{position:relative;display:inline-flex;align-items:center}
+    .lang svg{position:absolute;inset-inline-start:10px;width:15px;height:15px;color:var(--muted);pointer-events:none}
+    .lang select{appearance:none;-webkit-appearance:none;height:38px;padding:0 12px 0 31px;max-width:126px;border-radius:11px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .78rem var(--font);cursor:pointer;text-overflow:ellipsis}
+    html[dir="rtl"] .lang select{padding:0 31px 0 12px}
+    .lang option{background:var(--bg);color:var(--text)}
     .socials-top{display:flex;align-items:center;gap:6px;flex:none}
-    .icon-btn{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line-2);border-radius:11px;background:rgba(255,255,255,.035);color:#dbe2ef;text-decoration:none;transition:transform .2s,border-color .2s,color .2s,background .2s}
+    .icon-btn{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line-2);border-radius:11px;background:var(--surface);color:var(--icon-fg);text-decoration:none;transition:transform .2s,border-color .2s,color .2s,background .2s;cursor:pointer;padding:0}
     .icon-btn svg{width:18px;height:18px}
-    .icon-btn:hover{transform:translateY(-2px);border-color:rgba(157,235,208,.5);color:var(--mint);background:rgba(157,235,208,.06)}
+    .icon-btn:hover{transform:translateY(-2px);border-color:var(--mint);color:var(--mint);background:var(--surface-hover)}
+    .theme .ic-moon{display:none}
+    [data-theme="light"] .theme .ic-sun{display:none}
+    [data-theme="light"] .theme .ic-moon{display:block}
     .btn-coffee{border:0;background:linear-gradient(110deg,#ffe2b0,#ffc38a);color:#2a1608;box-shadow:0 10px 26px -12px rgba(255,190,120,.7);min-height:38px;padding:0 14px;border-radius:11px;font-size:.82rem;font-weight:700}
     .btn-coffee svg{width:16px;height:16px}
-    .btn-coffee:hover{border-color:transparent;background:linear-gradient(110deg,#ffe9c2,#ffd09e);box-shadow:0 14px 32px -12px rgba(255,190,120,.9)}
-    .menu{display:none;flex:none;width:42px;height:42px;align-items:center;justify-content:center;gap:4px;flex-direction:column;border:1px solid var(--line-2);border-radius:12px;background:rgba(255,255,255,.035);cursor:pointer}
-    .menu span{display:block;width:17px;height:1.6px;background:#fff;border-radius:2px;transition:transform .25s,opacity .25s}
+    .btn-coffee:hover{border-color:transparent;background:linear-gradient(110deg,#ffe9c2,#ffd09e);box-shadow:0 14px 32px -12px rgba(255,190,120,.9);transform:translateY(-2px)}
+    .menu{display:none;flex:none;width:42px;height:42px;align-items:center;justify-content:center;gap:4px;flex-direction:column;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);cursor:pointer}
+    .menu span{display:block;width:17px;height:1.6px;background:var(--text);border-radius:2px;transition:transform .25s,opacity .25s}
     .menu.open span:nth-child(1){transform:translateY(5.6px) rotate(45deg)}
     .menu.open span:nth-child(2){opacity:0}
     .menu.open span:nth-child(3){transform:translateY(-5.6px) rotate(-45deg)}
 
     /* hero */
-    .hero{padding:52px 0 20px}
+    .hero{padding:50px 0 18px}
     .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;align-items:center}
     .hero-grid>*{min-width:0}
-    .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:6px 13px;border-radius:999px;border:1px solid rgba(157,235,208,.24);background:rgba(157,235,208,.07);color:var(--mint);font-size:.72rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
-    .live-dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);animation:pulse 2.2s ease-in-out infinite}
-    h1,h2,h3{font-family:var(--display);letter-spacing:-.04em;margin:0;font-weight:700}
-    h1{margin:18px 0 16px;font-size:clamp(2.5rem,5vw,4.2rem);line-height:.99;letter-spacing:-.05em}
-    .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .lede{margin:0;color:#b9c2d4;font-size:clamp(1rem,1.5vw,1.12rem);max-width:540px}
-    .hero-cta{display:flex;flex-wrap:wrap;gap:11px;margin-top:28px}
-    .hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-    .meta-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.028);font-size:.78rem;color:#c4ccdb;font-weight:500}
-    .meta-pill b{color:#fff;font-weight:600}
-    .meta-pill i{width:6px;height:6px;border-radius:50%;background:var(--peri)}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:6px 13px;border-radius:999px;border:1px solid rgba(157,235,208,.28);background:rgba(157,235,208,.08);color:var(--mint);font-size:.72rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+    [data-theme="light"] .eyebrow{background:rgba(157,235,208,.35);border-color:rgba(11,138,112,.3)}
+    .live-dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);animation:pulse 2.2s ease-in-out infinite;flex:none}
+    h1,h2,h3{font-family:var(--display);letter-spacing:-.04em;margin:0;font-weight:700;color:var(--strong)}
+    h1{margin:18px 0 16px;font-size:clamp(2.4rem,4.7vw,4.1rem);line-height:1;letter-spacing:-.05em}
+    .grad-text{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lede{margin:0;color:var(--soft);font-size:clamp(1rem,1.5vw,1.1rem);max-width:540px}
+    .hero-cta{display:flex;flex-wrap:wrap;gap:11px;margin-top:26px}
+    .hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+    .meta-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:var(--chip-bg);font-size:.78rem;color:var(--chip-fg);font-weight:500}
+    .meta-pill b{color:var(--strong);font-weight:600}
+    .meta-pill i{width:6px;height:6px;border-radius:50%;background:var(--peri);flex:none}
     .art{position:relative}
-    .art:before{content:"";position:absolute;inset:-10% -8%;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,rgba(130,172,246,.3),rgba(182,131,249,.14) 48%,transparent 72%);filter:blur(30px);z-index:-1}
-    .art-frame{padding:10px;border-radius:26px;border:1px solid rgba(255,255,255,.14);background:rgba(10,13,22,.65);box-shadow:0 40px 90px -30px rgba(0,0,0,.85)}
+    .art:before{content:"";position:absolute;inset:-8% -6%;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,rgba(130,172,246,.28),rgba(182,131,249,.13) 48%,transparent 72%);filter:blur(30px);z-index:-1}
+    .art-frame{padding:10px;border-radius:26px;border:1px solid var(--line-2);background:var(--art-bg);box-shadow:var(--art-shadow)}
     .art-frame img{width:100%;height:auto;border-radius:18px}
+
+    /* stats */
+    .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
+    .stat{padding:22px 24px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(160deg,var(--card-a),var(--card-b));box-shadow:var(--card-shadow);display:flex;flex-direction:column;gap:3px}
+    .stat b{font:700 clamp(1.9rem,3.6vw,2.6rem)/1.05 var(--display);letter-spacing:-.04em}
+    .stat span{color:var(--muted);font-size:.9rem;font-weight:500}
 
     /* sections */
     .section{padding:84px 0 0}
     .section-head{max-width:680px;margin-bottom:34px}
-    .kicker{display:inline-flex;align-items:center;gap:8px;color:var(--mint);font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:13px}
-    .kicker:before{content:"";width:22px;height:1px;background:var(--mint);opacity:.7}
-    h2{font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.03}
+    .kicker{display:inline-flex;align-items:center;gap:8px;color:var(--mint);font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:13px}
+    .kicker:before{content:"";width:22px;height:1px;background:var(--mint);opacity:.7;flex:none}
+    h2{font-size:clamp(1.9rem,4vw,3rem);line-height:1.04}
     .section-head p{margin:14px 0 0;color:var(--muted);font-size:1.02rem;max-width:600px}
 
-    /* features — 4 plain cards */
     .features{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-    .fcard{padding:24px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(18,23,37,.85),rgba(9,12,20,.92));transition:transform .25s,border-color .25s}
-    .fcard:hover{transform:translateY(-4px);border-color:rgba(157,235,208,.3)}
-    .fcard .ficon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;border:1px solid rgba(157,235,208,.22);background:linear-gradient(135deg,rgba(157,235,208,.14),rgba(130,172,246,.12));color:var(--mint);margin-bottom:16px}
+    .fcard{padding:24px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(160deg,var(--card-a),var(--card-b));box-shadow:var(--card-shadow);transition:transform .25s,border-color .25s}
+    .fcard:hover{transform:translateY(-4px);border-color:var(--mint)}
+    .fcard .ficon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;border:1px solid rgba(157,235,208,.24);background:linear-gradient(135deg,rgba(157,235,208,.14),rgba(130,172,246,.12));color:var(--mint);margin-bottom:16px}
     .fcard .ficon svg{width:20px;height:20px}
     .fcard h3{font-size:1.08rem;margin-bottom:7px}
     .fcard p{margin:0;color:var(--muted);font-size:.9rem}
 
     /* install guide */
     .check{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
-    .check span{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:.84rem;color:#c9d2e0;font-weight:500}
+    .check span{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--chip-bg);font-size:.84rem;color:var(--chip-fg);font-weight:500}
     .check svg{width:14px;height:14px;color:var(--mint);flex:none}
     .steps{display:grid;gap:14px}
-    .step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:20px;padding:26px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(17,22,36,.88),rgba(8,11,18,.94));transition:border-color .25s}
-    .step:hover{border-color:rgba(157,235,208,.28)}
-    .step-num{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;border:1px solid rgba(157,235,208,.24);background:linear-gradient(135deg,rgba(157,235,208,.14),rgba(130,172,246,.12));color:var(--mint);font:700 1rem var(--display)}
-    .step h3{font-size:1.22rem;margin:3px 0 8px}
-    .step p{margin:0;color:#aeb8ca;font-size:.95rem;max-width:660px}
+    .step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:20px;padding:26px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(160deg,var(--step-a),var(--step-b));box-shadow:var(--card-shadow);transition:border-color .25s}
+    .step:hover{border-color:var(--mint)}
+    .step-num{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;border:1px solid rgba(157,235,208,.28);background:linear-gradient(135deg,rgba(157,235,208,.14),rgba(130,172,246,.12));color:var(--mint);font:700 1rem var(--display);direction:ltr}
+    .step h3{font-size:1.2rem;margin:3px 0 8px}
+    .step p{margin:0;color:var(--step-p);font-size:.95rem;max-width:680px}
     .step p+p{margin-top:10px}
     .step .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
-    .step strong{color:#f3f6fc;font-weight:600}
-    code,.code{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.86em;padding:3px 7px;border-radius:7px;background:rgba(255,255,255,.08);color:#e6eefb;border:1px solid rgba(255,255,255,.08);white-space:nowrap}
-    .copy{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(5,7,12,.6);font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.84rem;color:#e3eaf6;cursor:pointer;transition:border-color .2s,background .2s}
-    .copy:hover{border-color:rgba(157,235,208,.5)}
+    .step strong{color:var(--strong-fg);font-weight:600}
+    code,.code{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.86em;padding:3px 7px;border-radius:7px;background:var(--code-bg);color:var(--code-fg);border:1px solid var(--line);white-space:nowrap;direction:ltr;display:inline-block}
+    .copy{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--tree-bg);font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.84rem;color:var(--code-fg);cursor:pointer;transition:border-color .2s;direction:ltr}
+    .copy:hover{border-color:var(--mint)}
     .copy svg{width:15px;height:15px;color:var(--mint)}
-    .copy.copied{border-color:rgba(157,235,208,.6);background:rgba(157,235,208,.09)}
-    .file-size{font-size:.82rem;color:#7f8ba0}
-
-    /* the two ways (FTP / USB) */
+    .copy.copied{border-color:var(--mint)}
+    .file-size{font-size:.82rem;color:var(--muted)}
     .ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
-    .way{padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
-    .way h4{display:flex;align-items:center;gap:8px;margin:0 0 8px;font:600 .95rem var(--display);letter-spacing:-.01em}
-    .way h4 em{font-style:normal;font-size:.64rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:rgba(157,235,208,.12);color:var(--mint)}
-    .way h4 em.usb{background:rgba(130,172,246,.14);color:#b8d1ff}
-    .way p{font-size:.88rem;color:#a8b2c4;margin:0}
+    .way{padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--chip-bg)}
+    .way h4{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 8px;font:600 .95rem var(--display);letter-spacing:-.01em;color:var(--strong)}
+    .way h4 em{font-style:normal;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:rgba(157,235,208,.14);color:var(--mint)}
+    .way h4 em.usb{background:rgba(130,172,246,.16);color:var(--peri)}
+    .way p{font-size:.88rem;color:var(--muted);margin:0}
     .way .line{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
-    .tree{margin:12px 0 0;padding:12px 14px;border-radius:11px;border:1px solid var(--line);background:rgba(5,7,12,.55);font:500 .78rem/1.7 ui-monospace,'Cascadia Mono',Consolas,monospace;color:#c6d0e2;white-space:pre;overflow-x:auto}
+    .tree{margin:12px 0 0;padding:12px 14px;border-radius:11px;border:1px solid var(--line);background:var(--tree-bg);font:500 .78rem/1.7 ui-monospace,'Cascadia Mono',Consolas,monospace;color:var(--tree-fg);white-space:pre;overflow-x:auto;direction:ltr;text-align:left}
     .tree b{color:var(--mint);font-weight:600}
-    .step-foot{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:.84rem;color:#8f9ab0}
-    .step-foot a{color:var(--mint);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(157,235,208,.35)}
-    .note{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:18px 20px;border-radius:16px;border:1px solid rgba(157,235,208,.2);background:rgba(157,235,208,.04);color:#bfc9c4;font-size:.9rem}
-    .note.warn{border-color:rgba(255,208,150,.2);background:rgba(255,208,150,.05);color:#c9c2b6}
+    .step-foot{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:.84rem;color:var(--muted)}
+    .step-foot a{color:var(--mint);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(157,235,208,.4)}
+    .step p a{color:var(--mint);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(157,235,208,.4)}
+    .note{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:var(--chip-bg);color:var(--note-fg);font-size:.9rem}
     .note svg{width:18px;height:18px;flex:none;margin-top:2px;color:var(--mint)}
-    .note.warn svg{color:#ffd39c}
-    .note strong{color:#fff}
+    .note strong{color:var(--strong)}
 
     /* community */
     .support-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px}
-    .support-card{position:relative;padding:28px;border-radius:24px;border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;transition:transform .25s,border-color .25s}
+    .support-card{position:relative;padding:28px;border-radius:24px;border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;transition:transform .25s,border-color .25s;box-shadow:var(--card-shadow)}
     .support-card:hover{transform:translateY(-4px)}
-    .support-card.tg{border-color:rgba(130,172,246,.26);background:linear-gradient(150deg,rgba(28,44,74,.8),rgba(12,16,28,.95) 62%)}
-    .support-card.coffee{border-color:rgba(157,235,208,.22);background:linear-gradient(150deg,rgba(22,42,40,.7),rgba(10,13,22,.95) 62%)}
+    .support-card.tg{border-color:rgba(130,172,246,.3);background:linear-gradient(150deg,var(--chat-a),var(--chat-b) 62%)}
+    .support-card.coffee{border-color:rgba(157,235,208,.26);background:linear-gradient(150deg,var(--cof-a),var(--cof-b) 62%)}
     .support-card .sc-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-    .sc-icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);flex:none}
+    .sc-icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;border:1px solid var(--line-2);background:var(--surface);flex:none}
     .sc-icon svg{width:22px;height:22px}
-    .tg .sc-icon{color:#a9c8ff}
+    .tg .sc-icon{color:var(--peri)}
     .coffee .sc-icon{color:var(--mint)}
-    .support-card h3{font-size:1.35rem}
+    .support-card h3{font-size:1.3rem}
     .support-card p{color:var(--muted);margin:0 0 20px;font-size:.94rem;max-width:460px}
     .support-card .btn{margin-top:auto}
     .socials{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
-    .social{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#dbe2ef;text-decoration:none;font-size:.85rem;font-weight:600;transition:transform .2s,border-color .2s,color .2s}
+    .social{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border-radius:11px;border:1px solid var(--line);background:var(--chip-bg);color:var(--chip-fg);text-decoration:none;font-size:.85rem;font-weight:600;transition:transform .2s,border-color .2s,color .2s}
     .social svg{width:17px;height:17px}
-    .social:hover{transform:translateY(-2px);border-color:rgba(157,235,208,.45);color:var(--mint)}
+    .social:hover{transform:translateY(-2px);border-color:var(--mint);color:var(--mint)}
 
     /* footer */
-    footer{margin-top:88px;border-top:1px solid var(--line);padding:36px 0 42px;color:#8d97aa;font-size:.86rem}
+    footer{margin-top:88px;border-top:1px solid var(--line);padding:36px 0 42px;color:var(--muted);font-size:.86rem}
     .foot-top{display:flex;align-items:flex-start;justify-content:space-between;gap:26px;flex-wrap:wrap}
-    .foot-brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 .84rem var(--display);letter-spacing:.2em}
+    .foot-brand{display:flex;align-items:center;gap:10px;color:var(--strong);text-decoration:none;font:700 .84rem var(--display);letter-spacing:.2em}
     .foot-brand img{width:32px;height:32px;border-radius:9px}
-    .foot-note{margin:14px 0 0;max-width:470px;color:#8a94a8;line-height:1.6}
+    .foot-note{margin:14px 0 0;max-width:480px;color:var(--muted);line-height:1.6}
     .foot-links{display:flex;flex-wrap:wrap;gap:10px 22px}
-    .foot-links a{color:#cdd5e3;text-decoration:none;font-weight:500}
+    .foot-links a{color:var(--muted2);text-decoration:none;font-weight:500}
     .foot-links a:hover{color:var(--mint)}
-    .foot-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.06);font-size:.8rem;color:#778196}
-    .foot-bottom a{color:#b9c2d4;text-decoration:none}
+    .foot-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:26px;padding-top:20px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+    .foot-bottom a{color:var(--muted2);text-decoration:none}
     .foot-bottom a:hover{color:var(--mint)}
 
-    /* reveal */
-    .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.75,.2,1)}
+    .reveal{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.75,.2,1)}
     .reveal.visible{opacity:1;transform:none}
     @keyframes pulse{50%{opacity:.55;box-shadow:0 0 4px var(--mint)}}
 
-    @media(max-width:980px){
-      .hero-grid{grid-template-columns:minmax(0,1fr);gap:34px}
-      .hero-copy{max-width:700px}
-      .art{max-width:640px}
-      .features{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .support-grid{grid-template-columns:minmax(0,1fr)}
-    }
-    @media(max-width:940px){
-      html{scroll-padding-top:84px}
-      .navlinks{display:none;position:absolute;top:calc(100% + 8px);left:20px;right:20px;flex-direction:column;align-items:stretch;gap:0;padding:10px;border-radius:18px;border:1px solid var(--line-2);background:rgba(8,11,19,.98);box-shadow:0 30px 70px rgba(0,0,0,.7)}
+    @media(max-width:1060px){
+      .navlinks{display:none;position:absolute;top:calc(100% + 8px);left:20px;right:20px;flex-direction:column;align-items:stretch;gap:0;padding:10px;border-radius:18px;border:1px solid var(--line-2);background:var(--menu-bg);box-shadow:0 30px 70px rgba(0,0,0,.35)}
       .navlinks.open{display:flex}
       .navlinks a{padding:12px;border-radius:10px;font-size:.96rem}
-      .navlinks a:hover{background:rgba(255,255,255,.05)}
+      .navlinks a:hover{background:var(--surface-hover)}
       .menu{display:flex}
+      .socials-top .icon-btn{width:34px;height:34px;border-radius:10px}
+      .socials-top .icon-btn svg{width:16px;height:16px}
+      .socials-top{gap:5px}
+    }
+    @media(max-width:980px){
+      .hero-grid{grid-template-columns:minmax(0,1fr);gap:30px}
+      .hero-copy{max-width:700px}
+      .art{max-width:600px}
+      .features{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .support-grid{grid-template-columns:minmax(0,1fr)}
       .ways{grid-template-columns:minmax(0,1fr)}
     }
-    @media(max-width:700px){
-      .container{width:calc(100% - 28px)}
-      html{scroll-padding-top:118px}
-      .topbar{background:rgba(5,6,10,.78);border-bottom:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+    @media(max-width:820px){
+      html{scroll-padding-top:124px}
+      .topbar{background:var(--header-bg);border-bottom:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
       .nav{flex-wrap:wrap;min-height:0;padding:10px 0;row-gap:9px}
       .brand{order:1}
-      .menu{order:2;margin-left:auto;width:38px;height:38px}
-      .navright{order:3;flex-basis:100%;flex-wrap:nowrap;gap:7px}
-      .socials-top{flex:1;gap:5px;min-width:0}
-      .socials-top .icon-btn{width:32px;height:32px;border-radius:9px}
-      .socials-top .icon-btn svg{width:16px;height:16px}
-      .btn-coffee{flex:none;min-height:32px;padding:0 10px;font-size:.7rem;border-radius:9px;gap:6px}
+      .navright{display:contents}
+      .tools{order:2;margin-inline-start:auto}
+      .menu{order:3}
+      .socials-top{order:4;flex:1 1 auto;min-width:0;gap:4px}
+      .socials-top .icon-btn{width:31px;height:31px;border-radius:9px}
+      .socials-top .icon-btn svg{width:15px;height:15px}
+      .btn-coffee{order:5;flex:none;min-height:31px;padding:0 10px;font-size:.7rem;border-radius:9px;gap:6px}
       .btn-coffee svg{width:14px;height:14px}
-      .navlinks{top:calc(100% + 6px);left:0;right:0}
+      .navlinks{left:0;right:0;top:calc(100% + 6px)}
+      .lang select{height:34px;font-size:.72rem;max-width:108px}
+      .theme{width:34px;height:34px}
+    }
+    @media(max-width:600px){
+      .container{width:calc(100% - 28px)}
       .brand img{width:36px;height:36px}
       .brand b{font-size:.78rem;letter-spacing:.15em}
-      .hero{padding:30px 0 12px}
+      .hero{padding:28px 0 10px}
       .hero-cta .btn{flex:1 1 100%}
-      .section{padding-top:66px}
+      .section{padding-top:64px}
+      .stats{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:30px}
+      .stat{flex-direction:row;align-items:baseline;gap:10px;padding:16px 18px}
+      .stat b{font-size:1.7rem}
       .features{grid-template-columns:minmax(0,1fr)}
       .step{grid-template-columns:minmax(0,1fr);gap:14px;padding:22px 18px}
       .step-num{width:46px;height:46px;border-radius:14px}
@@ -240,10 +349,11 @@
       .support-card .btn,.social{width:100%;justify-content:center}
       .hero-meta .meta-pill{font-size:.74rem}
     }
-    @media(max-width:420px){
+    @media(max-width:400px){
       .brand b{display:none}
-      .socials-top{gap:4px}
-      .socials-top .icon-btn{width:30px;height:30px}
+      .lang select{max-width:88px;padding-inline-start:28px}
+      .btn-coffee span{display:none}
+      .btn-coffee{padding:0 9px}
     }
     @media(prefers-reduced-motion:reduce){
       *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
@@ -263,11 +373,43 @@
         <b>BLACKBOX</b>
       </a>
       <div class="navlinks" id="navlinks">
-        <a href="#features">Features</a>
-        <a href="#install">How to install</a>
-        <a href="#community">Community</a>
+        <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#install" data-i18n="navInstall">How to install</a>
+        <a href="#community" data-i18n="navCommunity">Community</a>
       </div>
       <div class="navright">
+        <div class="tools">
+          <label class="lang">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            <select id="lang" data-i18n-aria="langLabel" aria-label="Language">
+              <option value="en">English</option>
+              <option value="zh-Hans">简体中文</option>
+              <option value="zh-Hant">繁體中文</option>
+              <option value="hi">हिन्दी</option>
+              <option value="es">Español</option>
+              <option value="ar">العربية</option>
+              <option value="fr">Français</option>
+              <option value="bn">বাংলা</option>
+              <option value="pt-BR">Português (Brasil)</option>
+              <option value="pt-PT">Português (Portugal)</option>
+              <option value="tr">Türkçe</option>
+              <option value="de">Deutsch</option>
+              <option value="fa">فارسی</option>
+              <option value="hu">Magyar</option>
+              <option value="id">Bahasa Indonesia</option>
+              <option value="it">Italiano</option>
+              <option value="ja">日本語</option>
+              <option value="nl">Nederlands</option>
+              <option value="pl">Polski</option>
+              <option value="ru">Русский</option>
+              <option value="ur">اردو</option>
+            </select>
+          </label>
+          <button class="icon-btn theme" id="theme" type="button" data-i18n-aria="themeLabel" data-i18n-title="themeLabel" aria-label="Toggle light / dark theme">
+            <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+            <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.4 8.4 0 1 0 10.5 10.5Z"/></svg>
+          </button>
+        </div>
         <div class="socials-top" aria-label="BlackBox links">
           <a class="icon-btn" href="https://github.com/D3ATHLY/blackbox" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.9c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.9-.3 2.8 1a9.5 9.5 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1a3.6 3.6 0 0 1 .1 2.7 3.9 3.9 0 0 1 1 2.7c0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>
@@ -281,19 +423,19 @@
           <a class="icon-btn" href="https://discord.gg/KdbmdBJgv" target="_blank" rel="noopener" aria-label="Discord" title="Discord">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.6A19 19 0 0 0 15.6 3l-.6 1.3a17.5 17.5 0 0 0-6 0L8.4 3a19 19 0 0 0-4.7 1.6C1.4 9 1 13.2 1.2 17.4A18.7 18.7 0 0 0 6.9 20l.8-1.3c-.8-.3-1.6-.7-2.3-1.2l.6-.4a13.4 13.4 0 0 0 10 0l.6.4c-.7.5-1.5.9-2.3 1.2l.8 1.3a18.6 18.6 0 0 0 5.7-2.6c.3-4.9-.6-9-2.5-12.8ZM8.7 14.7c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>
           </a>
-          <a class="icon-btn" href="https://t.me/BlackBoxPSNews" target="_blank" rel="noopener" aria-label="Telegram — BlackBox News" title="Telegram — BlackBox News">
+          <a class="icon-btn" href="https://t.me/BlackBoxPSNews" target="_blank" rel="noopener" aria-label="Telegram — BlackBox News" data-i18n-aria="tgT" title="Telegram — BlackBox News" data-i18n-title="tgT">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.5c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.3 13.3l-4.8-1.5c-1-.3-1-1 .2-1.5L20.5 2.9c.9-.3 1.7.2 1.4 1.4z"/></svg>
           </a>
-          <a class="icon-btn" href="https://t.me/BlackBoxPS5" target="_blank" rel="noopener" aria-label="Telegram — BlackBox Community" title="Telegram — BlackBox Community">
+          <a class="icon-btn" href="https://t.me/BlackBoxPS5" target="_blank" rel="noopener" aria-label="Telegram — BlackBox Community" data-i18n-aria="socGroup" title="Telegram — BlackBox Community" data-i18n-title="socGroup">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5c0 4-3.6 7-8 7-1 0-2-.2-2.9-.5L5 19l1.1-3.3A6.7 6.7 0 0 1 4 11.5c0-4 3.6-7 8-7s8 3 8 7Z"/><path d="M9 11.5h.01M12 11.5h.01M15 11.5h.01"/></svg>
           </a>
         </div>
         <a class="btn btn-coffee" href="https://buymeacoffee.com/BlackBoxPS" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z"/><path d="M17 9h1.6a2.6 2.6 0 0 1 0 5.2H17"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg>
-          Buy me a coffee
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z"/><path d="M17 9h1.6a2.6 2.6 0 0 1 0 5.2H17"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg>
+          <span data-i18n="navCoffee">Buy me a coffee</span>
         </a>
       </div>
-      <button class="menu" id="menu" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <button class="menu" id="menu" type="button" data-i18n-aria="menuLabel" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </nav>
   </header>
 
@@ -302,19 +444,19 @@
     <section class="hero container">
       <div class="hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow reveal"><span class="live-dot"></span> PS5 homebrew · open source</span>
-          <h1 class="reveal">Your PS5 library,<br>in one <span class="grad-text">black box.</span></h1>
-          <p class="lede reveal">A homebrew storefront and download manager that runs on the console itself — a live PS5 &amp; PS4 catalog, downloads in every format, and a phone panel in your pocket.</p>
+          <span class="eyebrow reveal"><span class="live-dot"></span> <span data-i18n="badge">PS5 homebrew · open source</span></span>
+          <h1 class="reveal"><span data-i18n="t1">Your PS5 library,</span><br><span data-i18n="t2">in one</span> <span class="grad-text" data-i18n="t3">black box.</span></h1>
+          <p class="lede reveal" data-i18n="lede">A homebrew storefront and download manager that runs on the console itself — a live PS5 &amp; PS4 catalog, downloads in every format, and a phone panel in your pocket.</p>
           <div class="hero-cta reveal">
             <a class="btn btn-grad btn-lg" href="https://github.com/D3ATHLY/blackbox/releases/download/2.2.0/BlackBox-2.2.0.exfat" target="_blank" rel="noopener" data-exfat>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
-              Download <span data-exfat-name>BlackBox-2.2.0.exfat</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
+              <span data-i18n="dl">Download</span> <span data-exfat-name>BlackBox-2.2.0.exfat</span>
             </a>
-            <a class="btn btn-lg" href="#install">How to install <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-lg" href="#install" data-i18n="how">How to install</a>
           </div>
           <div class="hero-meta reveal">
-            <span class="meta-pill"><i></i> Latest <b data-version>v2.2.0</b></span>
-            <span class="meta-pill" data-updated>Updated Dec 26, 2026</span>
+            <span class="meta-pill"><i></i> <span data-i18n="latest">Latest</span> <b data-version>v2.2.0</b></span>
+            <span class="meta-pill" data-updated>Updated</span>
             <span class="meta-pill"><b>PPSA11453</b></span>
             <span class="meta-pill">GPL-3.0-or-later</span>
           </div>
@@ -325,35 +467,42 @@
           </div>
         </div>
       </div>
+
+      <!-- ===== STATS ===== -->
+      <div class="stats">
+        <div class="stat reveal"><b class="grad-text" data-stat="langs">21</b><span data-i18n="statLangs">languages</span></div>
+        <div class="stat reveal"><b class="grad-text" data-stat="games">3,000+</b><span data-i18n="statGames">games in the catalog</span></div>
+        <div class="stat reveal"><b class="grad-text" data-stat="links">10,000+</b><span data-i18n="statLinks">alternative source links</span></div>
+      </div>
     </section>
 
     <!-- ===== FEATURES ===== -->
     <section class="section container" id="features">
       <div class="section-head reveal">
-        <div class="kicker">What's inside</div>
-        <h2>Less friction. More play.</h2>
-        <p>Everything you need to find, grab and manage your PS5 library — in one app built for the controller.</p>
+        <div class="kicker" data-i18n="featK">What's inside</div>
+        <h2 data-i18n="featT">Less friction. More play.</h2>
+        <p data-i18n="featS">Everything you need to find, grab and manage your PS5 library — in one app built for the controller.</p>
       </div>
       <div class="features">
         <article class="fcard reveal">
           <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-3.6-3.6"/></svg></div>
-          <h3>Live PS5 &amp; PS4 catalog</h3>
-          <p>Covers, ratings, sizes and details. Search by name, filter by platform, genre or size — every filter shows how many games it leaves.</p>
+          <h3 data-i18n="f1t">Live PS5 &amp; PS4 catalog</h3>
+          <p data-i18n="f1b">Covers, ratings, sizes and details. Search by name, filter by platform, genre or size — every filter shows how many games it leaves.</p>
         </article>
         <article class="fcard reveal">
           <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M5 20h14"/></svg></div>
-          <h3>Every format, handled</h3>
-          <p>PKG, RAR, ZIP, 7z or exFAT images — BlackBox reads the real file type, unpacks archives and mounts images for you.</p>
+          <h3 data-i18n="f2t">Every format, handled</h3>
+          <p data-i18n="f2b">PKG, RAR, ZIP, 7z or exFAT images — BlackBox reads the real file type, unpacks archives and mounts images for you.</p>
         </article>
         <article class="fcard reveal">
           <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10"/><path d="m8 9 4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div>
-          <h3>Downloads &amp; updates</h3>
-          <p>Queue with parallel connections, pause or resume any time, pick internal or USB storage. On the exFAT image it updates itself in-app.</p>
+          <h3 data-i18n="f3t">Downloads &amp; updates</h3>
+          <p data-i18n="f3b">Queue with parallel connections, pause or resume any time, pick internal or USB storage. On the exFAT image it updates itself in-app.</p>
         </article>
         <article class="fcard reveal">
           <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
-          <h3>A panel in your pocket</h3>
-          <p>Scan the QR from the console's Link screen and manage the catalog, the download queue and your files from your phone's browser.</p>
+          <h3 data-i18n="f4t">A panel in your pocket</h3>
+          <p data-i18n="f4b">Scan the QR from the console's Link screen and manage the catalog, the download queue and your files from your phone's browser.</p>
         </article>
       </div>
     </section>
@@ -361,45 +510,43 @@
     <!-- ===== INSTALL ===== -->
     <section class="section container" id="install">
       <div class="section-head reveal">
-        <div class="kicker">How to install</div>
-        <h2>Ready in four steps.</h2>
-        <p>BlackBox is a PS5 app like any other once it's on the console. You only do this once — after that it updates itself.</p>
+        <div class="kicker" data-i18n="insK">How to install</div>
+        <h2 data-i18n="insT">Ready in four steps.</h2>
+        <p data-i18n="insS">BlackBox is a PS5 app like any other once it's on the console. You only do this once — after that it updates itself.</p>
       </div>
 
       <div class="check reveal">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg> A jailbroken PS5 (kstuff)</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg> <span data-i18n="c1">A jailbroken PS5 (kstuff)</span></span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg> ShadowMountPlus</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg> Firmware up to 14.42</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg> A PC or phone</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg> <span data-i18n="c3">Firmware up to 14.42</span></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg> <span data-i18n="c4">A PC or phone</span></span>
       </div>
 
       <div class="steps">
-        <!-- 1 -->
         <article class="step reveal">
           <span class="step-num">01</span>
           <div>
-            <h3>Download the app image</h3>
-            <p>Save <strong data-exfat-name>BlackBox-2.2.0.exfat</strong> to your PC. It's the only file you need for a fresh install.</p>
+            <h3 data-i18n="s1t">Download the app image</h3>
+            <p data-i18n="s1b">Save {file} to your PC. It's the only file you need for a fresh install.</p>
             <div class="row">
               <a class="btn btn-grad" href="https://github.com/D3ATHLY/blackbox/releases/download/2.2.0/BlackBox-2.2.0.exfat" target="_blank" rel="noopener" data-exfat>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
-                Download <span data-exfat-name>BlackBox-2.2.0.exfat</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
+                <span data-i18n="dl">Download</span> <span data-exfat-name>BlackBox-2.2.0.exfat</span>
               </a>
-              <span class="file-size" data-exfat-info>Latest release · v2.2.0 · Updated Dec 26, 2026</span>
+              <span class="file-size" data-exfat-info></span>
             </div>
           </div>
         </article>
 
-        <!-- 2 -->
         <article class="step reveal">
           <span class="step-num">02</span>
           <div>
-            <h3>Put it in <code>/data/homebrew</code></h3>
-            <p>Copy the file into the console's <code>/data/homebrew/</code> folder — straight over your Wi-Fi, or with a USB drive. Pick whichever is easier:</p>
+            <h3 data-i18n="s2t">Put it in {path}</h3>
+            <p data-i18n="s2b">Copy the file into the console's {path} folder — straight over your Wi-Fi, or with a USB drive. Pick whichever is easier:</p>
             <div class="ways">
               <div class="way">
-                <h4>No USB? Send it over FTP <em>Wi-Fi</em></h4>
-                <p>Start the FTP payload from your loader (it listens on port <strong>2121</strong>). In any FTP app on your PC or phone, connect to your PS5's IP and upload the file into <code>/data/homebrew/</code>.</p>
+                <h4><span data-i18n="w1t">No USB? Send it over FTP</span> <em data-i18n="w1d">Wi-Fi</em></h4>
+                <p data-i18n="w1b">Start the FTP payload from your loader (it listens on port {port}). In any FTP app on your PC or phone, connect to your PS5's IP and upload the file into {path}.</p>
                 <div class="line">
                   <span class="code" data-ftp>ftp://&lt;PS5-IP&gt;:2121</span>
                   <button class="copy" type="button" data-copy="/data/homebrew/" aria-label="Copy path /data/homebrew/">
@@ -409,37 +556,35 @@
                 </div>
               </div>
               <div class="way">
-                <h4>Or use a USB drive <em class="usb">USB</em></h4>
-                <p>Plug the drive into your PC. At the top level, make a folder named exactly <code>homebrew</code> (lowercase) and copy the file into it. Eject the drive, then plug it into the PS5.</p>
-                <div class="tree">USB drive
+                <h4><span data-i18n="w2t">Or use a USB drive</span> <em class="usb">USB</em></h4>
+                <p data-i18n="w2b">Plug the drive into your PC. At the top level, make a folder named exactly {folder} (lowercase) and copy the file into it. Eject the drive, then plug it into the PS5.</p>
+                <div class="tree" dir="ltr">USB drive
 └── <b>homebrew</b>
     └── BlackBox-2.2.0.exfat</div>
               </div>
             </div>
             <div class="step-foot">
-              <span>Prefer a folder install? Extract <code>PPSA11453.zip</code> into <code>/data/homebrew</code> instead.</span>
+              <span data-i18n="s2note">Prefer a folder install? Extract {pkgzip} into {path} instead.</span>
             </div>
           </div>
         </article>
 
-        <!-- 3 -->
         <article class="step reveal">
           <span class="step-num">03</span>
           <div>
-            <h3>Run ShadowMount</h3>
-            <p>With ShadowMountPlus running, it finds the new file and installs BlackBox for you — there's nothing to click. Give it a few seconds for the notification. If the BlackBox tile still doesn't show up, run ShadowMount once more.</p>
+            <h3 data-i18n="s3t">Run ShadowMount</h3>
+            <p data-i18n="s3b">With ShadowMountPlus running, it finds the new file and installs BlackBox for you — there's nothing to click. Give it a few seconds for the notification. If the BlackBox tile still doesn't show up, run ShadowMount once more.</p>
           </div>
         </article>
 
-        <!-- 4 -->
         <article class="step reveal">
           <span class="step-num">04</span>
           <div>
-            <h3>Open BlackBox</h3>
-            <p>Go back to the PS5 home screen, find the BlackBox icon and launch it. Pick your download sources and let the catalog load — you're in.</p>
-            <p>From then on, BlackBox updates itself in the app with <code>update.zip</code>. No need to download anything again.</p>
+            <h3 data-i18n="s4t">Open BlackBox</h3>
+            <p data-i18n="s4b1">Go back to the PS5 home screen, find the BlackBox icon and launch it. Pick your download sources and let the catalog load — you're in.</p>
+            <p data-i18n="s4b2">From then on, BlackBox updates itself in the app with {upd}. No need to download anything again.</p>
             <div class="step-foot">
-              <span>Prefer a store? You can also install BlackBox from <a href="https://prosperostore.net/app/PPSA11453/" target="_blank" rel="noopener">ProsperoStore</a>.</span>
+              <span data-i18n="s4store">Prefer a store? You can also install BlackBox from {store}.</span>
             </div>
           </div>
         </article>
@@ -447,32 +592,32 @@
 
       <div class="note reveal">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><circle cx="12" cy="16.4" r=".7" fill="currentColor"/></svg>
-        <div><strong>Fair use first.</strong> BlackBox doesn't host game files. It's a catalog and download manager — use it only for content you have the right to access, and follow the laws where you live.</div>
+        <div><strong data-i18n="noteT">Fair use first.</strong> <span data-i18n="noteB">BlackBox doesn't host game files. It's a catalog and download manager — use it only for content you have the right to access, and follow the laws where you live.</span></div>
       </div>
     </section>
 
     <!-- ===== COMMUNITY ===== -->
     <section class="section container" id="community">
       <div class="section-head reveal">
-        <div class="kicker">Community</div>
-        <h2>Stay close. Keep it going.</h2>
+        <div class="kicker" data-i18n="comK">Community</div>
+        <h2 data-i18n="comT">Stay close. Keep it going.</h2>
       </div>
       <div class="support-grid">
         <article class="support-card tg reveal">
           <div class="sc-head">
             <span class="sc-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.5c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.3 13.3l-4.8-1.5c-1-.3-1-1 .2-1.5L20.5 2.9c.9-.3 1.7.2 1.4 1.4z"/></svg></span>
-            <h3>BlackBox News</h3>
+            <h3 data-i18n="tgT">BlackBox News</h3>
           </div>
-          <p>New releases, fixes and what's coming next — straight from the Telegram channel.</p>
-          <a class="btn btn-grad" href="https://t.me/BlackBoxPSNews" target="_blank" rel="noopener">Join on Telegram</a>
+          <p data-i18n="tgB">New releases, fixes and what's coming next — straight from the Telegram channel.</p>
+          <a class="btn btn-grad" href="https://t.me/BlackBoxPSNews" target="_blank" rel="noopener" data-i18n="tgBtn">Join on Telegram</a>
         </article>
         <article class="support-card coffee reveal">
           <div class="sc-head">
             <span class="sc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z"/><path d="M17 9h1.6a2.6 2.6 0 0 1 0 5.2H17"/><path d="M8 3.5c0 1-1 1.2-1 2.2M12 3.5c0 1-1 1.2-1 2.2"/></svg></span>
-            <h3>Buy Me a Coffee</h3>
+            <h3 data-i18n="cofT">Buy Me a Coffee</h3>
           </div>
-          <p>BlackBox is free and open source. If it made your PS5 a little nicer, a coffee keeps the builds coming.</p>
-          <a class="btn" href="https://buymeacoffee.com/BlackBoxPS" target="_blank" rel="noopener">Buy a coffee <span aria-hidden="true">↗</span></a>
+          <p data-i18n="cofB">BlackBox is free and open source. If it made your PS5 a little nicer, a coffee keeps the builds coming.</p>
+          <a class="btn" href="https://buymeacoffee.com/BlackBoxPS" target="_blank" rel="noopener"><span data-i18n="cofBtn">Buy a coffee</span> <span aria-hidden="true">↗</span></a>
         </article>
       </div>
       <div class="socials reveal">
@@ -494,15 +639,15 @@
         </a>
         <a class="social" href="https://t.me/BlackBoxPSNews" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.5c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.3 13.3l-4.8-1.5c-1-.3-1-1 .2-1.5L20.5 2.9c.9-.3 1.7.2 1.4 1.4z"/></svg>
-          Telegram News
+          <span data-i18n="socNews">Telegram News</span>
         </a>
         <a class="social" href="https://t.me/BlackBoxPS5" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5c0 4-3.6 7-8 7-1 0-2-.2-2.9-.5L5 19l1.1-3.3A6.7 6.7 0 0 1 4 11.5c0-4 3.6-7 8-7s8 3 8 7Z"/><path d="M9 11.5h.01M12 11.5h.01M15 11.5h.01"/></svg>
-          Telegram Community
+          <span data-i18n="socGroup">Telegram Community</span>
         </a>
         <a class="social" href="https://github.com/D3ATHLY/blackbox/releases" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="m7.5 9.5 4.5 4.5 4.5-4.5"/><path d="M5 20h14"/></svg>
-          All releases
+          <span data-i18n="socRel">All releases</span>
         </a>
       </div>
     </section>
@@ -514,32 +659,178 @@
       <div class="foot-top">
         <div>
           <a class="foot-brand" href="#top"><img src="assets/blackbox-logo.png" alt="" width="32" height="32">BLACKBOX</a>
-          <p class="foot-note">An independent, open-source PS5 homebrew project. BlackBox is a catalog and download manager and does not host game files. Third-party game names and artwork belong to their respective owners.</p>
+          <p class="foot-note" data-i18n="footNote">An independent, open-source PS5 homebrew project. BlackBox is a catalog and download manager and does not host game files. Third-party game names and artwork belong to their respective owners.</p>
         </div>
         <div class="foot-links">
-          <a href="#features">Features</a>
-          <a href="#install">How to install</a>
-          <a href="#community">Community</a>
-          <a href="https://t.me/BlackBoxPSNews" target="_blank" rel="noopener">Telegram News</a>
-          <a href="https://t.me/BlackBoxPS5" target="_blank" rel="noopener">Telegram Community</a>
-          <a href="https://buymeacoffee.com/BlackBoxPS" target="_blank" rel="noopener">Buy Me a Coffee</a>
+          <a href="#features" data-i18n="navFeatures">Features</a>
+          <a href="#install" data-i18n="navInstall">How to install</a>
+          <a href="#community" data-i18n="navCommunity">Community</a>
+          <a href="https://t.me/BlackBoxPSNews" target="_blank" rel="noopener" data-i18n="socNews">Telegram News</a>
+          <a href="https://t.me/BlackBoxPS5" target="_blank" rel="noopener" data-i18n="socGroup">Telegram Community</a>
+          <a href="https://buymeacoffee.com/BlackBoxPS" target="_blank" rel="noopener" data-i18n="cofT">Buy Me a Coffee</a>
         </div>
       </div>
       <div class="foot-bottom">
-        <span>© <span id="year">2026</span> BlackBox. Not affiliated with or endorsed by Sony Interactive Entertainment. PlayStation and PS5 are trademarks of Sony Interactive Entertainment Inc.</span>
-        <a href="#top">Back to top ↑</a>
+        <span>© <span id="year">2026</span> BlackBox. <span data-i18n="footRights">Not affiliated with or endorsed by Sony Interactive Entertainment. PlayStation and PS5 are trademarks of Sony Interactive Entertainment Inc.</span></span>
+        <a href="#top" data-i18n="footTop">Back to top</a>
       </div>
     </div>
   </footer>
 
+  <script src="assets/i18n.js"></script>
   <script>
     (function(){
       var $ = function(s,r){return (r||document).querySelector(s)};
       var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+      var D = window.BB_I18N || {};
+      var RTL = {ar:1, fa:1, ur:1};
+      var LANG_KEY = 'bb-lang', THEME_KEY = 'bb-theme';
 
+      /* ---------- theme ---------- */
+      var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: light)') : null;
+      function storedTheme(){ try{ return localStorage.getItem(THEME_KEY); }catch(e){ return null; } }
+      function setTheme(t, save){
+        document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+        var meta = $('meta[name="theme-color"]');
+        if(meta) meta.setAttribute('content', t === 'light' ? '#f2f5fb' : '#05060a');
+        if(save){ try{ localStorage.setItem(THEME_KEY, t); }catch(e){} }
+      }
+      $('#theme').addEventListener('click', function(){
+        var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        setTheme(next, true);
+      });
+      if(mq){
+        var onScheme = function(e){ if(!storedTheme()) setTheme(e.matches ? 'light' : 'dark', false); };
+        if(mq.addEventListener) mq.addEventListener('change', onScheme); else if(mq.addListener) mq.addListener(onScheme);
+      }
+
+      /* ---------- release state (fallback values, overwritten by the GitHub API) ---------- */
+      var rel = {
+        ver: '2.2.0',
+        fileName: 'BlackBox-2.2.0.exfat',
+        url: 'https://github.com/D3ATHLY/blackbox/releases/download/2.2.0/BlackBox-2.2.0.exfat',
+        size: null,
+        date: null
+      };
+      var lang = 'en';
+
+      function fmtDate(v, code){
+        if(!v) return '';
+        var d = new Date(v);
+        if(isNaN(d)) return '';
+        try{ return new Intl.DateTimeFormat(code, {day:'numeric', month:'short', year:'numeric'}).format(d); }
+        catch(e){ return d.toISOString().slice(0,10); }
+      }
+      function fmtNum(n, code){
+        try{ return new Intl.NumberFormat(code).format(n); } catch(e){ return String(n); }
+      }
+      function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+      function placeholders(t){
+        return {
+          path: '<code dir="ltr">/data/homebrew/</code>',
+          folder: '<code dir="ltr">homebrew</code>',
+          port: '<code dir="ltr">2121</code>',
+          pkgzip: '<code dir="ltr">PPSA11453.zip</code>',
+          upd: '<code dir="ltr">update.zip</code>',
+          file: '<strong class="js-file">' + esc(rel.fileName) + '</strong>',
+          store: '<a href="https://prosperostore.net/app/PPSA11453/" target="_blank" rel="noopener">ProsperoStore</a>'
+        };
+      }
+      function fill(str, t){
+        if(!str) return '';
+        var ph = placeholders(t);
+        return str.replace(/\{(\w+)\}/g, function(m, k){
+          if(ph[k] !== undefined) return ph[k];
+          var target = $('[data-exfat-name]');
+          if(k === 'file') return '<strong class="js-file">' + esc(rel.fileName) + '</strong>';
+          if(k === 'upd') return '<code dir="ltr">update.zip</code>';
+          if(k === 'pkgzip') return '<code dir="ltr">PPSA11453.zip</code>';
+          return '';
+        });
+      }
+
+      /* ---------- language ---------- */
+      var langSel = $('#lang');
+      function detectLang(){
+        var saved = null;
+        try{ saved = localStorage.getItem(LANG_KEY); }catch(e){}
+        if(saved && D[saved]) return saved;
+        var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+        for(var i = 0; i < list.length; i++){ var m = matchLang(list[i]); if(m) return m; }
+        return 'en';
+      }
+      function matchLang(tag){
+        tag = String(tag || '').toLowerCase().replace('_','-');
+        if(!tag) return null;
+        if(tag.indexOf('zh') === 0){
+          if(/(hant|tw|hk|mo)/.test(tag)) return D['zh-Hant'] ? 'zh-Hant' : null;
+          return D['zh-Hans'] ? 'zh-Hans' : null;
+        }
+        if(tag.indexOf('pt') === 0) return (tag === 'pt-pt') ? 'pt-PT' : 'pt-BR';
+        var base = tag.split('-')[0];
+        if(base === 'in' || base === 'jv') base = 'id';
+        if(D[base]) return base;
+        return null;
+      }
+
+      function renderDynamic(){
+        var t = D[lang] || D.en || {};
+        $$('[data-version]').forEach(function(el){ el.textContent = 'v' + rel.ver; });
+        $$('[data-exfat]').forEach(function(a){ if(rel.url) a.href = rel.url; });
+        $$('[data-exfat-name], .js-file').forEach(function(el){ el.textContent = rel.fileName; });
+        var dateStr = rel.date ? fmtDate(rel.date, lang) : '';
+        $$('[data-updated]').forEach(function(el){
+          el.textContent = (t.updated || 'Updated') + (dateStr ? ' ' + dateStr : '');
+        });
+        $$('[data-exfat-info]').forEach(function(el){
+          var s = (t.s1rel || 'Latest release') + ' · v' + rel.ver;
+          if(rel.size) s += ' · ' + fmtNum(rel.size, lang) + ' MB';
+          if(dateStr) s += ' · ' + (t.updated || 'Updated') + ' ' + dateStr;
+          el.textContent = s;
+        });
+        $$('[data-stat]').forEach(function(el){
+          var k = el.getAttribute('data-stat');
+          if(k === 'langs') el.textContent = fmtNum(Object.keys(D).length || 21, lang);
+          if(k === 'games') el.textContent = fmtNum(3000, lang) + '+';
+          if(k === 'links') el.textContent = fmtNum(10000, lang) + '+';
+        });
+      }
+
+      function applyLang(code){
+        lang = (D[code] ? code : 'en');
+        var t = D[lang] || D.en;
+        document.documentElement.lang = lang;
+        document.documentElement.dir = RTL[lang] ? 'rtl' : 'ltr';
+        if(t.metaTitle){ document.title = t.metaTitle; }
+        var md = $('meta[name="description"]'); if(md && t.metaDesc) md.setAttribute('content', t.metaDesc);
+        $$('meta[property="og:title"], meta[name="twitter:title"]').forEach(function(m){ if(t.metaTitle) m.setAttribute('content', t.metaTitle); });
+        $$('meta[property="og:description"], meta[name="twitter:description"]').forEach(function(m){ if(t.metaDesc) m.setAttribute('content', t.metaDesc); });
+        $$('[data-i18n]').forEach(function(el){
+          var k = el.getAttribute('data-i18n');
+          var v = t[k];
+          if(v === undefined || v === null || v === '') return;
+          if(el.tagName === 'TITLE'){ el.textContent = v; return; }
+          el.innerHTML = fill(v, t);
+        });
+        $$('[data-i18n-aria]').forEach(function(el){
+          var v = t[el.getAttribute('data-i18n-aria')]; if(v) el.setAttribute('aria-label', v);
+        });
+        $$('[data-i18n-title]').forEach(function(el){
+          var v = t[el.getAttribute('data-i18n-title')]; if(v) el.title = v;
+        });
+        langSel.value = lang;
+        renderDynamic();
+      }
+      langSel.addEventListener('change', function(){
+        applyLang(langSel.value);
+        try{ localStorage.setItem(LANG_KEY, lang); }catch(e){}
+      });
+      applyLang(detectLang());
+
+      /* ---------- header scroll, progress, menu, reveal, copy ---------- */
       $('#year').textContent = new Date().getFullYear();
 
-      /* progress + header */
       var progress = $('#progress'), topbar = $('#topbar');
       function onScroll(){
         var range = document.documentElement.scrollHeight - innerHeight;
@@ -549,7 +840,6 @@
       addEventListener('scroll', onScroll, {passive:true});
       onScroll();
 
-      /* mobile menu */
       var menu = $('#menu'), navlinks = $('#navlinks');
       menu.addEventListener('click', function(){
         var open = navlinks.classList.toggle('open');
@@ -564,23 +854,21 @@
         });
       });
 
-      /* reveal on scroll */
       var revealEls = $$('.reveal');
       if('IntersectionObserver' in window){
         var io = new IntersectionObserver(function(entries){
           entries.forEach(function(e){
             if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
           });
-        }, {threshold:.08, rootMargin:'0px 0px -30px 0px'});
+        }, {threshold:.06, rootMargin:'0px 0px -24px 0px'});
         revealEls.forEach(function(el, i){
-          el.style.transitionDelay = (Math.min(i % 4, 3) * 60) + 'ms';
+          el.style.transitionDelay = (Math.min(i % 4, 3) * 55) + 'ms';
           io.observe(el);
         });
       } else {
         revealEls.forEach(function(el){ el.classList.add('visible'); });
       }
 
-      /* copy buttons */
       $$('.copy').forEach(function(btn){
         btn.addEventListener('click', function(){
           var text = btn.getAttribute('data-copy') || btn.textContent.trim();
@@ -599,36 +887,25 @@
         });
       });
 
-      /* every "Download" button always points at the newest release's .exfat;
-         version, file name, size and last-updated date all come from GitHub */
+      /* ---------- live release data from GitHub ---------- */
       var api = 'https://api.github.com/repos/D3ATHLY/blackbox/releases/latest';
-      function fmtDate(v){
-        if(!v) return '';
-        var d = new Date(v);
-        if(isNaN(d)) return '';
-        return d.toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'});
-      }
-      if(fetch){
+      if(window.fetch){
         fetch(api, {headers:{'Accept':'application/vnd.github+json'}}).then(function(r){
           if(!r.ok) throw new Error('http ' + r.status);
           return r.json();
-        }).then(function(rel){
-          if(!rel || !rel.tag_name) return;
-          var tag = String(rel.tag_name).replace(/^v/i,'');
-          var assets = rel.assets || [];
+        }).then(function(data){
+          if(!data || !data.tag_name) return;
+          rel.ver = String(data.tag_name).replace(/^v/i, '');
+          var assets = data.assets || [];
           var exfat = assets.filter(function(a){ return /\.exfat$/i.test(a.name); })[0];
-          var date = fmtDate((exfat && exfat.updated_at) || rel.published_at);
-          $$('[data-version]').forEach(function(el){ el.textContent = 'v' + tag; });
-          if(date) $$('[data-updated]').forEach(function(el){ el.textContent = 'Updated ' + date; });
           if(exfat){
-            $$('[data-exfat]').forEach(function(a){ a.href = exfat.browser_download_url; });
-            $$('[data-exfat-name]').forEach(function(el){ el.textContent = exfat.name; });
-            $$('[data-exfat-info]').forEach(function(el){
-              var size = exfat.size ? ' · ' + Math.round(exfat.size / 1048576) + ' MB' : '';
-              el.textContent = 'Latest release · v' + tag + size + (date ? ' · Updated ' + date : '');
-            });
+            rel.fileName = exfat.name;
+            rel.url = exfat.browser_download_url;
+            rel.size = exfat.size ? Math.round(exfat.size / 1048576) : null;
           }
-        }).catch(function(){ /* keep the static fallback (v2.2.0) */ });
+          rel.date = (exfat && exfat.updated_at) || data.published_at || null;
+          renderDynamic();
+        }).catch(function(){ /* keep the static fallback */ });
       }
     })();
   </script>
