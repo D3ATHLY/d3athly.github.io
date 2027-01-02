@@ -383,6 +383,9 @@
     .review-badge{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;color:var(--muted2);border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap}
     .review-stars{color:#f5b301;letter-spacing:2px;font-size:.96rem;line-height:1.25}
     .review-text{color:var(--muted2);font-size:.93rem;line-height:1.6;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+    .review-reply{border-left:3px solid var(--peri);background:rgba(130,172,246,.09);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+    .review-reply b{font-size:.76rem;color:var(--strong);letter-spacing:.02em}
+    .review-reply span{font-size:.86rem;color:var(--muted2);line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
     .review-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.78rem;color:var(--muted);flex-wrap:wrap}
     .review-tier{color:var(--strong);font-weight:600}
     .review-foot a{color:var(--muted2);text-decoration:none}
@@ -901,6 +904,7 @@ window.BB_I18N = {
             + (r.verified ? '<span class="review-badge">✓ ' + esc(t.revVerified || 'GitHub verified') + '</span>' : '')
             + '</div>'
             + '<p class="review-text">' + esc(String(r.text || '')) + '</p>'
+            + (r.reply && r.reply.text ? '<div class="review-reply"><b>BlackBox Support Team</b><span>' + esc(String(r.reply.text)) + '</span></div>' : '')
             + '<div class="review-foot"><span class="review-tier">' + esc(tierLabel(String(r.tier || 'supporter'))) + '</span>'
             + (gh && login ? '<a href="' + esc(gh) + '" target="_blank" rel="noopener">@' + esc(login) + ' ↗</a>' : '<span></span>')
             + '</div></article>';
